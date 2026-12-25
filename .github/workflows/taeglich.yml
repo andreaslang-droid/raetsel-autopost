@@ -1,0 +1,86 @@
+name: Rätselvideo
+
+on:
+  schedule:
+    - cron: '17 4 * * *' # 04:17 UTC = 5:17 Uhr (Winter) oder 6:17 Uhr (Sommer) in Deutschland
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: Was soll passieren?
+        type: choice
+        default: nur-video
+        options: [nur-video, kanaele-anzeigen, posten]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: raetselvideo
+
+jobs:
+  video:
+    # Der tägliche Lauf startet erst, wenn die Variable AUTOPOST auf true steht
+    if: github.event_name != 'schedule' || vars.AUTOPOST == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      POSTEN: ${{ github.event_name == 'schedule' || inputs.modus == 'posten' }}
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Kanäle anzeigen
+        if: inputs.modus == 'kanaele-anzeigen'
+        run: node posten.mjs --kanaele
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+
+      - name: Werkzeuge installieren
+        if: inputs.modus != 'kanaele-anzeigen'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
+
+      - name: Videos erzeugen
+        if: inputs.modus != 'kanaele-anzeigen'
+        run: node video.mjs
+
+      - name: Videos zum Ansehen speichern
+        if: inputs.modus != 'kanaele-anzeigen'
+        uses: actions/upload-artifact@v7
+        with:
+          name: videos
+          path: ausgabe
+          retention-days: 7
+
+      - name: Videos für Buffer bereitstellen
+        if: env.POSTEN == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ausgabe
+      - name: Videos veröffentlichen
+        if: env.POSTEN == 'true'
+        id: pages
+        uses: actions/deploy-pages@v5
+
+      - name: Bei Buffer einplanen
+        if: env.POSTEN == 'true'
+        run: node posten.mjs
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          VIDEO_BASIS: ${{ steps.pages.outputs.page_url }}
+
+      - name: Merken, was eingeplant ist
+        if: always() && env.POSTEN == 'true'
+        run: |
+          git config user.name "raetsel-bot"
+          git config user.email "raetsel-bot@users.noreply.github.com"
+          git add gepostet.json
+          git diff --cached --quiet || (git commit -m "Eingeplant: $(date -u +%F)" && git push)
