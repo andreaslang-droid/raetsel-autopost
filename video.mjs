@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
-import { TEXTE } from './texte.mjs';
+import { TEXTE, postText } from './texte.mjs';
 
 const cfg = JSON.parse(readFileSync('config.json', 'utf8'));
 const beispiel = process.argv.includes('--beispiel');
@@ -80,7 +80,7 @@ for (const sprache of ['de', 'en']) {
   if ((await fertig)[0] !== 0) throw new Error('ffmpeg ist fehlgeschlagen');
   rmSync(wav);
   await page.close();
-  faelle[sprache] = { tag: f.tag, titel: f.titel, datei: `${name}.mp4`, post: T.post(f) };
+  faelle[sprache] = { tag: f.tag, titel: f.titel, datei: `${name}.mp4`, post: postText(sprache, f) };
   console.log('Fertig:', `${name}.mp4`);
 }
 await browser.close();
