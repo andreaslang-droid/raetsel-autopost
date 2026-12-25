@@ -114,7 +114,7 @@ export const ERKLAER = {
 const ja = (p, art, i, satz) => ({ p, [art]: i, satz });
 export const LOESUNG = {
   de: {
-    version: 'v1',
+    version: 'v2', // v1 = Männerstimme (Thorsten), v2 = Frauenstimme (Kerstin); diese Version wird gepostet
     titel: 'Ein Hinweis lügt – so findest du ihn 🔍 Krimirätsel gelöst',
     t: { verdeckt: 'Noch verdeckt', luege: 'LÜGE', taeter: 'Täter', link: 'Zum Fall:\nLink im Profil', adresse: 'mystery.logickiosk.com', orte: 'Orte', dinge: 'Gegenstände' },
     szenen: [

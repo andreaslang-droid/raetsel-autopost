@@ -41,7 +41,7 @@ export async function rendern(page, dauer, schlag, mp4, { stimme } = {}) {
   const wav = mp4.replace(/\.mp4$/, '.wav');
   ton(dauer, wav, schlag);
   const tonspur = stimme
-    ? ['-i', stimme, '-filter_complex', '[1:a]volume=0.3[h];[2:a]aresample=44100,volume=1.3[s];[h][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=0[a]', '-map', '0:v', '-map', '[a]']
+    ? ['-i', stimme, '-filter_complex', '[1:a]volume=0.3[h];[2:a]aresample=44100,loudnorm=I=-12:TP=-1.5:LRA=11[s];[h][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=0[a]', '-map', '0:v', '-map', '[a]']
     : [];
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', wav, ...tonspur,
     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',

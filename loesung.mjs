@@ -1,6 +1,7 @@
 // Lösungsvideo mit Sprecher: geht das Lernbeispiel Schritt für Schritt durch.
 // Läuft nur lokal, weil die Stimme mit Piper erzeugt wird:
-//   PIPER=/pfad/zu/python-mit-piper  PIPER_STIMME=/pfad/de_DE-thorsten-high.onnx  node loesung.mjs
+//   PIPER=/pfad/zu/python-mit-piper  PIPER_STIMME=/pfad/zur/stimme.onnx  [TEMPO=0.95]  node loesung.mjs
+// v1: Stimme Thorsten (de_DE-thorsten-high), v2: Stimme Kerstin (de_DE-kerstin-medium, TEMPO=0.95)
 // Ergebnis: fertig/loesung-<version>-de.mp4 (wird committet und vom Workflow nur noch gepostet)
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
@@ -33,7 +34,7 @@ for (const sz of L.szenen) {
   const saetze = [];
   for (const satz of sz.saetze) {
     const datei = `${TMP}/${String(n++).padStart(3, '0')}.wav`;
-    execFileSync(process.env.PIPER, ['-I', '-m', 'piper', '-m', process.env.PIPER_STIMME, '-f', datei, '--length-scale', '1.0', '--sentence-silence', '0'], { input: satz.sprache ?? satz.text });
+    execFileSync(process.env.PIPER, ['-I', '-m', 'piper', '-m', process.env.PIPER_STIMME, '-f', datei, '--length-scale', process.env.TEMPO ?? '1.0', '--sentence-silence', '0'], { input: satz.sprache ?? satz.text });
     const pcm = readFileSync(datei).subarray(44);
     const dauer = pcm.length / 2 / R;
     saetze.push({ text: satz.text, start: t - start, dauer });
