@@ -1,0 +1,46 @@
+{
+ "quelle": "Lernbeispiel von mystery.logickiosk.com",
+ "titel": "Der verschwundene Korkenzieher",
+ "text": "Beim Weinabend in der Villa ist der Korkenzieher verschwunden. Ohne ihn bleibt jede Flasche zu.",
+ "tatort": "im Weinkeller",
+ "personen": [
+  {
+   "name": "Frau Adler",
+   "svg": "<svg viewBox=\"0 -8 160 218\" preserveAspectRatio=\"xMidYMax meet\" aria-hidden=\"true\"><g transform=\"translate(80 210) scale(0.92) translate(-80 -210)\"><path d=\"M42 66Q42 22 80 22T118 66V104H42Z\" fill=\"#d2691e\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 214Q10 146 58 134H102Q150 146 150 214Z\" fill=\"#2a6fbb\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 106H94V130Q80 146 66 130Z\" fill=\"#fbdcc4\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 62Q48 30 80 30T112 62V82Q108 116 80 118T48 82Z\" fill=\"#fbdcc4\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 64Q80 58 112 64Q116 26 80 26T48 64Z\" fill=\"#d2691e\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g fill=\"#1c1420\"><circle cx=\"66\" cy=\"72\" r=\"4\"/><circle cx=\"94\" cy=\"72\" r=\"4\"/></g><path d=\"M58 58L73 59M87 59L102 57M80 74L77 87H81M72 101Q80 106 89 100\" fill=\"none\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"74\" cy=\"28\" rx=\"40\" ry=\"14\" transform=\"rotate(-10 74 28)\" fill=\"#c81e3a\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></svg>"
+  },
+  {
+   "name": "Herr Sommer",
+   "svg": "<svg viewBox=\"0 -8 160 218\" preserveAspectRatio=\"xMidYMax meet\" aria-hidden=\"true\"><g transform=\"translate(80 210) scale(1.05) translate(-80 -210)\"><path d=\"M10 214Q10 146 58 134H102Q150 146 150 214Z\" fill=\"#4b3f72\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 106H94V130Q80 146 66 130Z\" fill=\"#a86b45\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 62Q48 30 80 30T112 62V82Q108 116 80 118T48 82Z\" fill=\"#a86b45\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 62Q52 50 80 48T112 62Q114 22 80 22T48 62Z\" fill=\"#1a1216\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g fill=\"#1c1420\"><circle cx=\"66\" cy=\"72\" r=\"4\"/><circle cx=\"94\" cy=\"72\" r=\"4\"/></g><path d=\"M58 55L73 61M87 62L102 57M80 74L83 87H81M71 101Q80 102 89 100\" fill=\"none\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g fill=\"#ffffff66\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"66\" cy=\"72\" r=\"11\"/><circle cx=\"94\" cy=\"72\" r=\"11\"/><path d=\"M77 72H83\" /></g></g></svg>"
+  },
+  {
+   "name": "Frau Nowak",
+   "svg": "<svg viewBox=\"0 -8 160 218\" preserveAspectRatio=\"xMidYMax meet\" aria-hidden=\"true\"><g transform=\"translate(80 210) scale(0.94) translate(-80 -210)\"><path d=\"M45 62Q45 22 80 22T115 62L122 140H38Z\" fill=\"#1f1418\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 214Q10 146 58 134H102Q150 146 150 214Z\" fill=\"#7b1f4b\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 106H94V130Q80 146 66 130Z\" fill=\"#d99e73\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 62Q48 30 80 30T112 62V82Q108 116 80 118T48 82Z\" fill=\"#d99e73\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M49 66Q54 40 88 36Q108 42 111 66Q118 26 80 26T49 66Z\" fill=\"#1f1418\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g fill=\"#1c1420\"><circle cx=\"69\" cy=\"72\" r=\"4\"/><circle cx=\"97\" cy=\"72\" r=\"4\"/></g><path d=\"M58 58L73 59M87 61L102 57M80 74L77 87H81M72 101Q80 102 89 100\" fill=\"none\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g fill=\"#ffffff66\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"66\" cy=\"72\" r=\"11\"/><circle cx=\"94\" cy=\"72\" r=\"11\"/><path d=\"M77 72H83\" /></g></g></svg>"
+  },
+  {
+   "name": "Herr Falk",
+   "svg": "<svg viewBox=\"0 -8 160 218\" preserveAspectRatio=\"xMidYMax meet\" aria-hidden=\"true\"><g transform=\"translate(80 210) scale(0.93) translate(-80 -210)\"><path d=\"M10 214Q10 146 58 134H102Q150 146 150 214Z\" fill=\"#6e4a2f\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 106H94V130Q80 146 66 130Z\" fill=\"#fbdcc4\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 62Q48 30 80 30T112 62V82Q108 116 80 118T48 82Z\" fill=\"#fbdcc4\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M49 74Q44 62 50 54M111 74Q116 62 110 54\" fill=\"none\" stroke=\"#c9c4c9\" stroke-width=\"8\" stroke-linecap=\"round\"/><g fill=\"#1c1420\"><circle cx=\"63\" cy=\"72\" r=\"4\"/><circle cx=\"91\" cy=\"72\" r=\"4\"/></g><path d=\"M58 55L73 61M87 60L102 57M80 74L83 87H81M71 101Q80 106 89 100\" fill=\"none\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g fill=\"#ffffff66\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"94\" cy=\"72\" r=\"11\"/><path d=\"M104 78L110 112\" fill=\"none\"/></g></g></svg>"
+  }
+ ],
+ "orte": [
+  "im Wintergarten",
+  "im Weinkeller",
+  "in der Bibliothek",
+  "auf der Terrasse"
+ ],
+ "dinge": [
+  "Regenschirm",
+  "Taschenlampe",
+  "Opernglas",
+  "Koffer"
+ ],
+ "hinweise": [
+  "Frau Adler war im Wintergarten.",
+  "Herr Sommer hatte die Taschenlampe dabei.",
+  "Frau Adler war in der Bibliothek.",
+  "Frau Nowak war in der Bibliothek.",
+  "Wer den Koffer dabeihatte, war auf der Terrasse.",
+  "Frau Nowak hatte das Opernglas dabei."
+ ],
+ "luege": 2,
+ "taeter": 1
+}

@@ -9,6 +9,10 @@
   - Ansehen: Workflow im Modus `erklaervideo` starten, Posten (sofort): Modus `erklaervideo-posten`
   - Jede Version wird nur einmal gepostet; für ein neues Erklärvideo `version` in `texte.mjs` hochzählen
   - Nicht zwischen 5 und 7 Uhr posten: Das ersetzt die Videos auf GitHub Pages, die Buffer um 6 und 7 Uhr abholt
+- `loesung.mjs` und `loesung.html` erzeugen das Lösungsvideo mit Sprecher (Lernbeispiel aus `beispiel/lernbeispiel.json`, Skript in `texte.mjs` unter `LOESUNG`)
+  - Nur lokal erzeugbar (Stimme: Piper mit „Thorsten“, CC0): `PIPER=<python mit piper-tts> PIPER_STIMME=<de_DE-thorsten-high.onnx> node loesung.mjs`
+  - Das fertige Video liegt in `fertig/` und wird committet; Posten (sofort): Workflow-Modus `loesungsvideo-posten`
+  - YouTube erlaubt diesem Kanal derzeit nur 1 Post pro Tag: Sondervideos verdrängen dort das Fallvideo
 - `werkzeug.mjs` enthält Schriften, Ton und das Zusammensetzen der Videos
 - `gepostet.json` merkt sich, was schon eingeplant ist (nicht löschen)
 

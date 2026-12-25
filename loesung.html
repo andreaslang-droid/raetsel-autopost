@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/*FONTS*/
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#e8b10f;color:#1f1725;font-family:"Libre Franklin",sans-serif;font-weight:700}
+#linien{position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 92px,#1f172526 92px 96px)}
+.szene{position:absolute;inset:0;visibility:hidden}
+h1,h2{font-family:Anton,sans-serif;font-weight:400;line-height:1.12}
+h1{font-size:124px}h2{font-size:88px}
+.kopf{position:absolute;left:70px;right:130px;top:230px}
+.marke{display:inline-block;background:#1f1725;color:#fff;font-size:42px;padding:14px 24px;margin-bottom:30px}
+p{font-size:48px;line-height:1.34;margin-top:28px;font-weight:600}
+.boden{position:absolute;left:0;right:0;bottom:0;height:560px;background:#1f1725;color:#fff}
+.ut{position:absolute;left:70px;right:130px;top:150px;font-size:48px;line-height:1.3;color:#fff}
+.reihe{position:absolute;left:50px;right:110px;bottom:560px;height:330px;display:flex}
+.reihe>div{flex:1;position:relative}.reihe svg{width:100%;height:100%;display:block}
+.namen{position:absolute;left:50px;right:110px;top:26px;display:flex;text-align:center;font-size:32px}
+.namen span{flex:1}
+.spur{display:inline-flex;align-items:center;gap:18px;background:#1f1725;color:#e8b10f;font-size:48px;padding:20px 28px 20px 22px;margin-top:34px}
+.spur svg{width:1em;height:1em;flex:none}
+.liste{font-size:42px;margin-top:26px;font-weight:600;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.liste b{grid-column:1/-1;font-size:34px;font-weight:700;margin-bottom:2px}
+.karten{margin-top:30px;display:grid;gap:14px}
+.karte{position:relative;display:flex;gap:22px;align-items:center;background:#1f1725;color:#fff;font-size:42px;padding:18px 26px;border:5px solid #1f1725}
+.karte b{font-family:Anton,sans-serif;font-weight:400;color:#e8b10f;font-size:1.2em;width:1em;flex:none}
+.karte.matt{opacity:.35}
+.karte.fokus{border-color:#fff;box-shadow:0 0 0 6px #1f1725}
+.karte.luege span{text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:#e5484d}
+.stempel{position:absolute;right:24px;top:50%;transform:translateY(-50%) rotate(-8deg);border:6px solid #e5484d;color:#e5484d;background:#1f1725;font-family:Anton,sans-serif;font-weight:400;font-size:60px;padding:0 18px;line-height:1.2}
+.raster{margin-top:30px;border-collapse:collapse;font-size:32px;background:#fff8;width:100%}
+.raster th,.raster td{border:3px solid #1f1725;padding:0;text-align:center}
+.raster th{font-weight:700;padding:10px 6px;background:#1f1725;color:#fff}
+.raster th.zeile{text-align:left;background:#fff0;color:#1f1725;font-weight:600;padding:6px 12px}
+.raster tr.trenner td,.raster tr.trenner th{border-top:9px solid #1f1725}
+.raster td{height:84px;width:140px;font-size:62px;font-family:Anton,sans-serif;line-height:1}
+.raster td.ja{color:#1d6b3a}.raster td.nein{color:#b3261e}
+.raster tr.hell th.zeile{background:#1f1725;color:#e8b10f}
+.taeter{position:absolute;left:50%;top:-10px;transform:translateX(-50%) rotate(-6deg);background:#e5484d;color:#fff;font-family:Anton,sans-serif;font-weight:400;font-size:52px;padding:2px 20px;white-space:nowrap}
+.link{white-space:pre-line;display:inline-block;background:#1f1725;color:#fff;font-size:56px;padding:26px 34px;margin-top:44px}
+.adresse{font-size:42px;margin-top:30px}
+</style></head><body><div id="linien"></div><div id="buehne"></div>
+<script>
+const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const neu=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const weich=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#e8b10f"/></svg>';
+const kurz=n=>n.replace(/^(Frau|Herr) /,'');
+let SZ=[];
+
+window.aufbauen=({fall,szenen,ende,t})=>{
+  const F=fall, P=F.personen;
+  const reihe=(sec,namen=true)=>{const r=neu('div','reihe');P.forEach(p=>{const d=neu('div');d.innerHTML=p.svg;r.append(d)});sec.append(r);
+    if(namen){const n=neu('div','namen');P.forEach(p=>n.append(neu('span',null,p.name)));q('.boden',sec).append(n)}return r};
+  SZ=szenen.map(sz=>{
+    const sec=neu('section','szene'), k=neu('div','kopf'), boden=neu('div','boden'), ut=neu('div','ut');
+    boden.append(ut);sec.append(k,boden);q('#buehne').append(sec);
+    const satzZeit=i=>i<0?-1:sz.saetze[Math.min(i,sz.saetze.length-1)].start;
+    const ab=(e,i)=>{e.dataset.ab=satzZeit(i)};
+    if(sz.marke)k.append(neu('div','marke',sz.marke));
+    let update=()=>{};
+    if(sz.art=='titel'){k.append(neu(sz.klein?'h2':'h1',null,sz.titel));reihe(sec)}
+    if(sz.art=='fall'){k.append(neu('h2',null,F.titel),neu('p',null,F.text));const s=neu('div','spur');s.innerHTML=PIN;s.append(neu('span',null,'Heiße Spur: '+F.tatort));ab(s,sz.spurAb);k.append(s);reihe(sec)}
+    if(sz.art=='personen'){k.append(neu('h2',null,sz.titel));
+      for(const [titel,l] of [[t.orte,F.orte],[t.dinge,F.dinge]]){const d=neu('div','liste');d.append(neu('b',null,titel),...l.map(x=>neu('span',null,'· '+x)));ab(d,sz.listenAb);k.append(d)}
+      reihe(sec)}
+    if(sz.art=='hinweise'){k.append(neu('h2',null,sz.titel));const kt=neu('div','karten');
+      const karten=F.hinweise.map((h,i)=>{const c=neu('div','karte');c.append(neu('b',null,i+1),neu('span',null,h));kt.append(c);if(sz.aufdecken)c.dataset.ab=0.4+i*0.45;return c});
+      k.append(kt);
+      let stempel;if(sz.luegeAb!=null){stempel=neu('div','stempel',t.luege);karten[F.luege].append(stempel);ab(stempel,sz.luegeAb)}
+      update=u=>{const an=(sz.fokus??[]).filter(([,s])=>u>=satzZeit(s)).map(([i])=>i);
+        karten.forEach((c,i)=>{c.classList.toggle('fokus',an.includes(i));c.classList.toggle('matt',an.length>0&&!an.includes(i));
+          c.classList.toggle('luege',sz.luegeAb!=null&&i==F.luege&&u>=satzZeit(sz.luegeAb))})}}
+    if(sz.art=='raster'){k.append(neu('h2',null,sz.titel));const tb=neu('table','raster');const kz=neu('tr');kz.append(neu('th','zeile'));P.forEach(p=>kz.append(neu('th',null,kurz(p.name))));tb.append(kz);
+      const zellen={};
+      for(const [art,l] of [['ort',F.orte],['ding',F.dinge]])l.forEach((z,zi)=>{const tr=neu('tr',art=='ding'&&zi==0?'trenner':'');tr.dataset.key=art+zi;tr.append(neu('th','zeile',z));
+        P.forEach((p,pi)=>{const td=neu('td');zellen[`${art}${zi}-${pi}`]=td;tr.append(td)});tb.append(tr)});
+      k.append(tb);
+      // Haken setzen, danach Zeile und Spalte (innerhalb von Orten bzw. Gegenständen) mit × streichen
+      const marken={};
+      for(const h of sz.haken){const art=h.ort!=null?'ort':'ding',zi=h[art],z=satzZeit(h.satz);
+        marken[`${art}${zi}-${h.p}`]={ja:true,z};
+        for(let pi=0;pi<P.length;pi++)if(pi!=h.p){const key=`${art}${zi}-${pi}`;if(!marken[key]?.ja)marken[key]={ja:false,z:Math.min(marken[key]?.z??1e9,z<0?-1:z+0.5)}}
+        for(let zz=0;zz<4;zz++)if(zz!=zi){const key=`${art}${zz}-${h.p}`;if(!marken[key]?.ja)marken[key]={ja:false,z:Math.min(marken[key]?.z??1e9,z<0?-1:z+0.5)}}}
+      for(const [key,m] of Object.entries(marken)){const td=zellen[key];td.textContent=m.ja?'✓':'X';td.className=m.ja?'ja':'nein';td.dataset.ab=m.z}
+      const hell=sz.haken.find(h=>h.satz>=0&&h.ort!=null&&sz.titel.includes('Weinkeller'));
+      update=u=>{if(hell)qa('tr',tb).forEach(tr=>tr.classList.toggle('hell',tr.dataset.key=='ort'+hell.ort))}}
+    if(sz.art=='loesung'){k.append(neu('h1',null,sz.titel));const r=reihe(sec);const fig=[...r.children];const st=neu('div','taeter',t.taeter);fig[F.taeter].append(st);
+      update=u=>fig.forEach((f,i)=>{f.style.opacity=i==F.taeter?1:0.3;f.style.transform=i==F.taeter?`translateY(${-30*weich(u/.4)}px) scale(${1+0.12*weich(u/.4)})`:'none'})}
+    if(sz.art=='ende'){k.append(neu('h1',null,sz.titel),neu('p',null,'Jeden Tag ein neuer Fall. Kostenlos und ohne Anmeldung.'),neu('div','link',t.link),neu('p','adresse',t.adresse));reihe(sec)}
+    // Lange Texte verkleinern, bis sie über der Figurenreihe bzw. dem Untertitel enden
+    const grenze=q('.reihe',sec)?1010:1340;let z=1;
+    sec.style.visibility='visible';
+    while((k.getBoundingClientRect().bottom>grenze||k.scrollWidth>k.clientWidth)&&z>.45){z-=.03;for(const e of qa('h1,h2,p,.marke,.spur,.liste,.karte,.raster,.link',k)){e.dataset.g??=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=e.dataset.g*z+'px'}}
+    sec.style.visibility='hidden';
+    return {sec,k,ut,sz,update};
+  });
+  return ende};
+
+window.zeige=t=>{const i=SZ.findLastIndex(s=>t>=s.sz.start),{sec,k,ut,sz,update}=SZ[i],u=t-sz.start;
+  SZ.forEach((s,j)=>s.sec.style.visibility=j==i?'visible':'hidden');
+  [...k.children].forEach((e,j)=>{const w=weich((u-j*.15)/.35);e.style.opacity=w;e.style.transform=`translateY(${(1-w)*40}px)`});
+  for(const e of qa('[data-ab]',sec)){const a=+e.dataset.ab,w=a<0?1:weich((u-a)/.25);e.style.opacity=w;if(!e.classList.contains('stempel'))e.style.transform=`scale(${1.25-0.25*w})`;else e.style.transform=`translateY(-50%) rotate(-8deg) scale(${2-w})`}
+  update(u);
+  // Untertitel: der Satz, der gerade gesprochen wird (bzw. zuletzt gesprochen wurde)
+  const s=sz.saetze.findLast(s=>u>=s.start-0.05);ut.textContent=s?s.text:'';
+  if(sz.art!='loesung')qa('.reihe>div',sec).forEach((e,j)=>e.style.transform=Math.floor(u/.5)%4==j?'translateY(-22px)':'none');
+};
+</script></body></html>
