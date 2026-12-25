@@ -3,7 +3,7 @@ export const TEXTE = {
   de: {
     hooks: ['4 Verdächtige. 1 Lüge.', 'Wer von ihnen war es?', 'Einer dieser Hinweise lügt.', 'Löst du diesen Fall in 5 Minuten?'],
     fall: 'Fall', spur: 'Heiße Spur', frage: 'Wer dort war, hat es getan.',
-    hinweis: 'Hinweis 1 von 6', warnung: 'Aber: Genau einer der sechs Hinweise ist gelogen.',
+    hinweis: 'Hinweis 1 von 6', tatortZeile: 'Tatort', warnung: 'Aber: Genau einer der sechs Hinweise ist gelogen.',
     cta: 'Wen verdächtigst du?', cta2: 'Schreib es in die Kommentare.', link: 'Alle Hinweise: Link im Profil', gratis: 'Jeden Tag ein neuer Fall',
     // Beschreibung unter dem Video
     teaser: [
@@ -14,6 +14,8 @@ export const TEXTE = {
       'Nur einer sagt nicht die Wahrheit. Findest du heraus, wer es war?'
     ],
     schluss: 'Alle Hinweise und die Lösung: Link im Profil.',
+    // Wörter, die vor dem eigentlichen Ort stehen und nicht in den Hashtag gehören
+    fuellwoerter: ['an', 'am', 'im', 'in', 'auf', 'bei', 'beim', 'vor', 'hinter', 'unter', 'über', 'neben', 'zwischen', 'der', 'die', 'das', 'dem', 'den', 'des', 'einer', 'einem', 'einen', 'eine', 'ein', 'zum', 'zur'],
     tags: {
       fest: ['#rätsel', '#krimi'],
       wechsel: ['#logikrätsel', '#knobeln', '#detektiv', '#krimirätsel', '#denksport', '#rätselspaß', '#gehirnjogging', '#whodunit', '#mystery', '#rätselzeit'],
@@ -33,7 +35,7 @@ export const TEXTE = {
   en: {
     hooks: ['4 suspects. 1 lie.', 'Which one of them did it?', 'One of these clues is a lie.', 'Can you crack this in 5 minutes?'],
     fall: 'Case', spur: 'Hot lead', frage: 'Whoever was there did it.',
-    hinweis: 'Clue 1 of 6', warnung: 'But: exactly one of the six clues is a lie.',
+    hinweis: 'Clue 1 of 6', tatortZeile: 'Crime scene', warnung: 'But: exactly one of the six clues is a lie.',
     cta: 'Who do you suspect?', cta2: 'Tell us in the comments.', link: 'All clues: link in bio', gratis: 'A new case every day',
     teaser: [
       'Four suspects, six clues, and one of them is a lie. Who do you suspect?',
@@ -43,6 +45,7 @@ export const TEXTE = {
       'Only one of them is not telling the truth. Can you work out who did it?'
     ],
     schluss: 'All clues and the solution: link in bio.',
+    fuellwoerter: ['at', 'in', 'on', 'by', 'near', 'behind', 'under', 'inside', 'outside', 'next', 'to', 'the', 'a', 'an', 'of'],
     tags: {
       fest: ['#mystery', '#puzzle'],
       wechsel: ['#logicpuzzle', '#detective', '#whodunit', '#brainteaser', '#riddle', '#puzzletime', '#crimepuzzle', '#braingames', '#mysterygame', '#thinkfast'],
@@ -60,18 +63,29 @@ export const TEXTE = {
   }
 };
 
-// Hashtags ohne KI: feste, dazu passende zum Ort und drei wechselnde
-export function autoTags(T, f) {
-  const inhalt = `${f.titel} ${f.text} ${f.tatort}`;
+// Hashtag aus dem Tatort: "an der Sicherheitskontrolle" -> #sicherheitskontrolle, "at the security check" -> #securitycheck
+export function tatortTag(sprache, tatort) {
+  const T = TEXTE[sprache];
+  const woerter = tatort.split(/\s+/).filter(w => w && !T.fuellwoerter.includes(w.toLowerCase()));
+  // Deutsch: erstes großgeschriebenes Wort ist der Ort ("in der alten Bibliothek" -> Bibliothek)
+  const ort = sprache === 'de' ? (woerter.find(w => /^\p{Lu}/u.test(w)) ?? woerter.at(-1)) : woerter.slice(0, 3).join('');
+  const tag = (ort ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  return tag.length > 2 ? '#' + tag : null;
+}
+
+export const grossAnfang = s => s[0].toUpperCase() + s.slice(1);
+
+// Hashtags: feste, Tatort, passende Oberbegriffe zum Ort, dazu wechselnde
+export function hashtags(sprache, f) {
+  const T = TEXTE[sprache], inhalt = `${f.titel} ${f.text} ${f.tatort}`;
   const ort = T.tags.ort.filter(([muster]) => muster.test(inhalt)).map(([, tag]) => tag).slice(0, 2);
   const w = T.tags.wechsel, wechsel = [0, 1, 2].map(i => w[(f.nr * 3 + i) % w.length]);
-  return [...ort, ...wechsel];
+  return [...new Set([...T.tags.fest, tatortTag(sprache, f.tatort), ...ort, ...wechsel].filter(Boolean))].slice(0, 8);
 }
 
 // Beschreibung für den Post
 export function postText(sprache, f) {
   const T = TEXTE[sprache];
   const teaser = T.teaser[f.nr % T.teaser.length];
-  const tags = [...new Set([...T.tags.fest, ...autoTags(T, f)])].slice(0, 8);
-  return `${f.titel} 🔍\n\n${f.text}\n\n${teaser}\n\n${T.schluss}\n\n${tags.join(' ')}`;
+  return `${f.titel} 🔍\n\n${f.text}\n📍 ${T.tatortZeile}: ${grossAnfang(f.tatort)}\n\n${teaser}\n\n${T.schluss}\n\n${hashtags(sprache, f).join(' ')}`;
 }

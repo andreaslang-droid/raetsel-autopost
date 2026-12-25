@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
-import { TEXTE, postText } from './texte.mjs';
+import { TEXTE, postText, grossAnfang } from './texte.mjs';
 
 const cfg = JSON.parse(readFileSync('config.json', 'utf8'));
 const beispiel = process.argv.includes('--beispiel');
@@ -62,7 +62,7 @@ for (const sprache of ['de', 'en']) {
   await page.evaluate(() => Promise.all(['400 20px Anton', '600 20px "Libre Franklin"', '700 20px "Libre Franklin"'].map(x => document.fonts.load(x))));
   const dauer = await page.evaluate(d => window.aufbauen(d), {
     personen: f.personen,
-    t: { hook: T.hooks[f.nr % T.hooks.length], fallnr: `${T.fall} #${f.nr}`, titel: f.titel, text: f.text, spur: T.spur, tatort: f.tatort[0].toUpperCase() + f.tatort.slice(1),
+    t: { hook: T.hooks[f.nr % T.hooks.length], fallnr: `${T.fall} #${f.nr}`, titel: f.titel, text: f.text, spur: T.spur, tatort: grossAnfang(f.tatort), ort: `${T.tatortZeile}: ${grossAnfang(f.tatort)}`,
       frage: T.frage, hinweisnr: T.hinweis, hinweis: f.hinweis, warnung: T.warnung, cta: T.cta, cta2: T.cta2, link: T.link, adresse: `${T.gratis}: ${new URL(cfg.seite).host}` }
   });
   const name = `${f.tag}-${sprache}`, wav = `ausgabe/${name}.wav`;
