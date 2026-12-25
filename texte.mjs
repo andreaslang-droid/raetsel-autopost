@@ -1,10 +1,11 @@
 // Alle Texte an einer Stelle. Einstiege, Teaser und Hashtags wechseln täglich nach Fallnummer.
 export const TEXTE = {
   de: {
-    hooks: ['4 Verdächtige. 1 Lüge.', 'Wer von ihnen war es?', 'Einer dieser Hinweise lügt.', 'Löst du diesen Fall in 5 Minuten?'],
+    // Kurze Frage über dem Falltitel im ersten Bild
+    hooks: ['Wer war es?', 'Wer lügt hier?', 'Wer steckt dahinter?', '4 Verdächtige. 1 Lüge.', 'Löst du diesen Fall?'],
     fall: 'Fall', spur: 'Heiße Spur', frage: 'Wer dort war, hat es getan.',
     hinweis: 'Hinweis 1 von 6', tatortZeile: 'Tatort', warnung: 'Aber: Genau einer der sechs Hinweise ist gelogen.',
-    cta: 'Wen verdächtigst du?', cta2: 'Schreib es in die Kommentare.', link: 'Alle Hinweise: Link im Profil', gratis: 'Jeden Tag ein neuer Fall',
+    cta: 'Wen verdächtigst du?', cta2: 'Schreib es in die Kommentare.', link: 'Hinweise 2–6 + Auflösung:\nLink im Profil', gratis: 'Jeden Tag ein neuer Fall',
     // Beschreibung unter dem Video
     teaser: [
       'Vier Verdächtige, sechs Hinweise, einer davon ist gelogen. Wen verdächtigst du?',
@@ -13,7 +14,7 @@ export const TEXTE = {
       'Wer war am Tatort? Schreib deinen Tipp in die Kommentare.',
       'Nur einer sagt nicht die Wahrheit. Findest du heraus, wer es war?'
     ],
-    schluss: 'Alle Hinweise und die Lösung: Link im Profil.',
+    schluss: 'Hinweise 2 bis 6 und die Auflösung: Link im Profil.',
     // Wörter, die vor dem eigentlichen Ort stehen und nicht in den Hashtag gehören
     fuellwoerter: ['an', 'am', 'im', 'in', 'auf', 'bei', 'beim', 'vor', 'hinter', 'unter', 'über', 'neben', 'zwischen', 'der', 'die', 'das', 'dem', 'den', 'des', 'einer', 'einem', 'einen', 'eine', 'ein', 'zum', 'zur'],
     tags: {
@@ -33,10 +34,10 @@ export const TEXTE = {
     }
   },
   en: {
-    hooks: ['4 suspects. 1 lie.', 'Which one of them did it?', 'One of these clues is a lie.', 'Can you crack this in 5 minutes?'],
+    hooks: ['Who did it?', 'Who is lying?', 'Who is behind it?', '4 suspects. 1 lie.', 'Can you solve this case?'],
     fall: 'Case', spur: 'Hot lead', frage: 'Whoever was there did it.',
     hinweis: 'Clue 1 of 6', tatortZeile: 'Crime scene', warnung: 'But: exactly one of the six clues is a lie.',
-    cta: 'Who do you suspect?', cta2: 'Tell us in the comments.', link: 'All clues: link in bio', gratis: 'A new case every day',
+    cta: 'Who do you suspect?', cta2: 'Tell us in the comments.', link: 'Clues 2–6 + solution:\nlink in bio', gratis: 'A new case every day',
     teaser: [
       'Four suspects, six clues, and one of them is a lie. Who do you suspect?',
       'One of these four did it. But careful: one clue is lying. Who is your suspect?',
@@ -44,7 +45,7 @@ export const TEXTE = {
       'Who was at the scene? Drop your guess in the comments.',
       'Only one of them is not telling the truth. Can you work out who did it?'
     ],
-    schluss: 'All clues and the solution: link in bio.',
+    schluss: 'Clues 2 to 6 and the solution: link in bio.',
     fuellwoerter: ['at', 'in', 'on', 'by', 'near', 'behind', 'under', 'inside', 'outside', 'next', 'to', 'the', 'a', 'an', 'of'],
     tags: {
       fest: ['#mystery', '#puzzle'],
