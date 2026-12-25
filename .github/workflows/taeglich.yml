@@ -10,6 +10,12 @@ on:
         type: choice
         default: nur-video
         options: [nur-video, kanaele-anzeigen, posten, erklaervideo, erklaervideo-posten, loesungsvideo-posten]
+      nur_dienst:
+        description: Nur an diesen Dienst posten (leer = alle), z. B. tiktok oder youtube
+        required: false
+      um:
+        description: Feste Zeit deutscher Zeit statt sofort, z. B. 2026-12-26 06:00 (leer = sofort bzw. Standardzeit)
+        required: false
 
 permissions:
   contents: write
@@ -61,6 +67,11 @@ jobs:
           path: ausgabe
           retention-days: 7
 
+      - name: Fertige Videos mit veröffentlichen
+        # damit später eingeplante Sondervideos auch nach dem nächsten Lauf noch abrufbar sind
+        if: env.POSTEN == 'true'
+        run: cp -n fertig/*.mp4 ausgabe/ 2>/dev/null || true
+
       - name: Videos für Buffer bereitstellen
         if: env.POSTEN == 'true'
         uses: actions/upload-pages-artifact@v5
@@ -77,6 +88,8 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           VIDEO_BASIS: ${{ steps.pages.outputs.page_url }}
+          NUR_DIENST: ${{ inputs.nur_dienst }}
+          UM: ${{ inputs.um }}
 
       - name: Merken, was eingeplant ist
         if: always() && env.POSTEN == 'true'

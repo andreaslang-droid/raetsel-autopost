@@ -43,6 +43,8 @@ if (process.argv.includes('--kanaele')) {
   const faelle = JSON.parse(readFileSync('ausgabe/faelle.json', 'utf8'));
   const log = JSON.parse(readFileSync('gepostet.json', 'utf8'));
   const bekannt = new Map((await kanaele()).map(k => [k.id, k]));
+  // Optional für Sondervideos: nur ein Dienst (NUR_DIENST=youtube) und/oder feste Zeit deutscher Zeit (UM="2026-12-26 06:00")
+  const nurDienst = process.env.NUR_DIENST || null, um = process.env.UM ? process.env.UM.trim().split(/\s+/) : null;
   let fehler = 0, geplant = 0;
   for (const [sprache, f] of Object.entries(faelle)) {
     const url = basis + f.datei;
@@ -59,9 +61,10 @@ if (process.argv.includes('--kanaele')) {
       try {
         const k = bekannt.get(id);
         if (!k) throw new Error('Kanal-ID in Buffer nicht gefunden');
+        if (nurDienst && k.service !== nurDienst) { console.log(`Übersprungen (nur ${nurDienst}): ${k.service} ${k.name}`); continue; }
         if (!META[k.service]) throw new Error(`Dienst ${k.service} wird nicht unterstützt`);
-        const zeit = f.sofort ? new Date() : berlin(f.tag, cfg.uhrzeit[sprache]);
-        const spaeter = !f.sofort && zeit > new Date(Date.now() + 5 * 60000);
+        const zeit = um ? berlin(um[0], um[1]) : f.sofort ? new Date() : berlin(f.tag, cfg.uhrzeit[sprache]);
+        const spaeter = zeit > new Date(Date.now() + 5 * 60000);
         const input = {
           channelId: id, text: f.post, schedulingType: 'automatic',
           mode: spaeter ? 'customScheduled' : 'shareNow', ...(spaeter && { dueAt: zeit.toISOString() }),
@@ -71,6 +74,8 @@ if (process.argv.includes('--kanaele')) {
         const { createPost: a } = await buffer('mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }', { input });
         if (!a.post) throw new Error(a.message ?? 'Unbekannte Antwort');
         log[schluessel] = f.tag;
+        // YouTube nimmt nur 1 Post pro Tag an: belegt ein Sondervideo den Tag, entfällt dort das Fallvideo dieses Tages
+        if (f.sofort && k.service === 'youtube' && um) log[`${sprache}:${id}`] = um[0];
         writeFileSync('gepostet.json', JSON.stringify(log, null, 2) + '\n');
         geplant++;
         console.log(`Eingeplant: ${k.service} ${k.name} (${spaeter ? zeit.toISOString() : 'sofort'})`);
