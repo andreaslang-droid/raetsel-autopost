@@ -26,5 +26,17 @@
    "beruf": "Richterin",
    "svg": "<svg viewBox=\"0 -8 160 218\" preserveAspectRatio=\"xMidYMax meet\" aria-hidden=\"true\"><g transform=\"translate(80 210) scale(0.97) translate(-80 -210)\"><path d=\"M42 66Q42 22 80 22T118 66V104H42Z\" fill=\"#2b1b16\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></path><path d=\"M10 214Q10 146 58 134H102Q150 146 150 214Z\" fill=\"#1c1420\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></path><path d=\"M66 106H94V130Q80 146 66 130Z\" fill=\"#d99e73\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></path><path d=\"M48 62Q48 30 80 30T112 62V82Q108 116 80 118T48 82Z\" fill=\"#d99e73\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></path><path d=\"M48 64Q80 58 112 64Q116 26 80 26T48 64Z\" fill=\"#2b1b16\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></path><g fill=\"#1c1420\"><circle cx=\"66\" cy=\"72\" r=\"4\"></circle><circle cx=\"94\" cy=\"72\" r=\"4\"></circle></g><path d=\"M58 58L73 59M87 61L102 57M80 74L77 87H81M72 101Q80 98 89 100\" fill=\"none\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></path><circle cx=\"60\" cy=\"132\" r=\"5\" fill=\"#fff\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></circle><circle cx=\"70\" cy=\"139\" r=\"5\" fill=\"#fff\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></circle><circle cx=\"80\" cy=\"142\" r=\"5\" fill=\"#fff\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></circle><circle cx=\"90\" cy=\"139\" r=\"5\" fill=\"#fff\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></circle><circle cx=\"100\" cy=\"132\" r=\"5\" fill=\"#fff\" stroke=\"#1c1420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></circle></g></svg>"
   }
+ ],
+ "orte": [
+  "am Gepäckband",
+  "in der Wartehalle",
+  "an der Sicherheitskontrolle",
+  "auf der Besucherterrasse"
+ ],
+ "dinge": [
+  "den Rollkoffer",
+  "das Reisekissen",
+  "die Bordkarte",
+  "den Regenmantel"
  ]
 }

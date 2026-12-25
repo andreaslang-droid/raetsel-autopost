@@ -90,3 +90,21 @@ export function postText(sprache, f) {
   const teaser = T.teaser[f.nr % T.teaser.length];
   return `${f.titel} 🔍\n\n${f.text}\n📍 ${T.tatortZeile}: ${grossAnfang(f.tatort)}\n\n${teaser}\n\n${T.schluss}\n\n${hashtags(sprache, f).join(' ')}`;
 }
+
+// Erklärvideo: wie das Spiel funktioniert
+export const ERKLAER = {
+  de: {
+    version: 'v1', // hochzählen, wenn ein neues Erklärvideo noch einmal gepostet werden soll
+    titel: 'So funktioniert der 5-Minuten-Fall',
+    t: {
+      s0marke: 'So geht’s', s0titel: 'Der 5-Minuten-Fall', s0text: 'Jeden Tag ein neuer Krimi zum Mitraten. In 30 Sekunden erklärt.',
+      s1marke: '1 · Etwas ist passiert', s1titel: '4 Verdächtige.\n4 Orte.\n4 Gegenstände.', s1text: 'Jede Person war zur Tatzeit an einem anderen Ort und hatte etwas anderes dabei.',
+      s2marke: '2 · Heiße Spur', s2titel: 'Wer am Tatort war, hat es getan.', s2spur: 'Heiße Spur: an der Sicherheitskontrolle', s2text: 'Du musst also herausfinden, wer dort war.',
+      s3marke: '3 · Hinweise', s3titel: '6 Hinweise. Genau einer lügt.', verdeckt: 'Noch verdeckt', s3text: 'Je weniger Hinweise du aufdeckst, desto mehr Punkte.',
+      s4marke: '4 · Kombinieren', s4titel: 'Notiere, wer wo war.', s4text: 'Tipp: Such zwei Hinweise, die sich widersprechen. Einer davon ist die Lüge.',
+      s5marke: '5 · Anklagen', s5titel: 'Tippe auf deinen Verdacht.', s5text: 'Du hast zwei Versuche. Mit nur einem Hinweis gibt es 100 Punkte.',
+      s6titel: 'Schaffst du den heutigen Fall?', s6text: 'Jeden Tag um Mitternacht ein neuer Fall. Kostenlos und ohne Anmeldung.', s6link: 'Zum Fall:\nLink im Profil'
+    },
+    post: seite => `So funktioniert der 5-Minuten-Fall 🔍\n\nJeden Tag ein neuer Krimi: 4 Verdächtige, 4 Orte, 4 Gegenstände und 6 Hinweise. Genau einer davon ist gelogen. Wer am Ort der heißen Spur war, hat es getan.\n\nJe weniger Hinweise du brauchst, desto mehr Punkte. Schaffst du es mit nur einem?\n\nKostenlos und ohne Anmeldung: Link im Profil (${seite}).\n\n#rätsel #krimi #logikrätsel #krimirätsel #detektiv #knobeln #denksport #rätselspaß`
+  }
+};

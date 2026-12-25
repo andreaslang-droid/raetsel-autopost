@@ -53,14 +53,15 @@ if (process.argv.includes('--kanaele')) {
       await new Promise(w => setTimeout(w, 10000));
     }
     for (const id of cfg.kanaele[sprache]) {
-      const schluessel = `${sprache}:${id}`;
+      // Erklärvideos (sofort: true) bekommen einen eigenen Eintrag, damit sie nur einmal gepostet werden
+      const schluessel = f.sofort ? `${f.tag}:${sprache}:${id}` : `${sprache}:${id}`;
       if (log[schluessel] === f.tag) { console.log(`Schon eingeplant: ${schluessel}`); continue; }
       try {
         const k = bekannt.get(id);
         if (!k) throw new Error('Kanal-ID in Buffer nicht gefunden');
         if (!META[k.service]) throw new Error(`Dienst ${k.service} wird nicht unterstützt`);
-        const zeit = berlin(f.tag, cfg.uhrzeit[sprache]);
-        const spaeter = zeit > new Date(Date.now() + 5 * 60000);
+        const zeit = f.sofort ? new Date() : berlin(f.tag, cfg.uhrzeit[sprache]);
+        const spaeter = !f.sofort && zeit > new Date(Date.now() + 5 * 60000);
         const input = {
           channelId: id, text: f.post, schedulingType: 'automatic',
           mode: spaeter ? 'customScheduled' : 'shareNow', ...(spaeter && { dueAt: zeit.toISOString() }),

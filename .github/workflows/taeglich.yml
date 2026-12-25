@@ -9,7 +9,7 @@ on:
         description: Was soll passieren?
         type: choice
         default: nur-video
-        options: [nur-video, kanaele-anzeigen, posten]
+        options: [nur-video, kanaele-anzeigen, posten, erklaervideo, erklaervideo-posten]
 
 permissions:
   contents: write
@@ -26,7 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      POSTEN: ${{ github.event_name == 'schedule' || inputs.modus == 'posten' }}
+      POSTEN: ${{ github.event_name == 'schedule' || inputs.modus == 'posten' || inputs.modus == 'erklaervideo-posten' }}
+      SKRIPT: ${{ startsWith(inputs.modus, 'erklaervideo') && 'erklaer.mjs' || 'video.mjs' }}
     environment:
       name: github-pages
     steps:
@@ -50,7 +51,7 @@ jobs:
 
       - name: Videos erzeugen
         if: inputs.modus != 'kanaele-anzeigen'
-        run: node video.mjs
+        run: node $SKRIPT
 
       - name: Videos zum Ansehen speichern
         if: inputs.modus != 'kanaele-anzeigen'
