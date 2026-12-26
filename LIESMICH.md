@@ -13,6 +13,11 @@
   - Nur lokal erzeugbar (Stimme: Piper mit „Thorsten“, CC0): `PIPER=<python mit piper-tts> PIPER_STIMME=<de_DE-thorsten-high.onnx> node loesung.mjs`
   - Das fertige Video liegt in `fertig/` und wird committet; Posten (sofort): Workflow-Modus `loesungsvideo-posten`
   - YouTube erlaubt diesem Kanal derzeit nur 1 Post pro Tag: Sondervideos verdrängen dort das Fallvideo
+- `lang.mjs` und `lang.html` erzeugen das lange Erklärvideo für YouTube (Querformat 1920×1080, wird **manuell** hochgeladen, nicht über Buffer). Skript in `texte.mjs` unter `LANGVIDEO`
+  - Stimme: Google Cloud Text-to-Speech `de-DE-Chirp3-HD-Leda`. API-Schlüssel im macOS-Schlüsselbund (`security add-generic-password -a "$USER" -s google-tts -w`) oder in `GOOGLE_TTS_KEY`, nie in einer Datei
+  - `node lang.mjs` erzeugt `fertig/lang-<version>-de.mp4`, ein Vorschaubild (`.png`) und Titel, Beschreibung und Kapitel für YouTube (`.txt`)
+  - Schneller prüfen: `node lang.mjs --nur-stimme` (nur Sprachspur) oder `node lang.mjs --bild 3,95,300` (Standbilder in `ausgabe/lang/`)
+  - Gesprochene Sätze liegen in `stimme-cache/` (nicht im Repo); nur geänderte Sätze kosten erneut
 - `werkzeug.mjs` enthält Schriften, Ton und das Zusammensetzen der Videos
 - `gepostet.json` merkt sich, was schon eingeplant ist (nicht löschen)
 - Täglicher Lauf: startet um 02:17, 03:17 und 03:47 UTC und zusätzlich vom Cloudflare-Worker des Spiels angestoßen (03:17 UTC, Secret `AUTOPOST_TOKEN` dort). `erledigt.mjs` sorgt dafür, dass nur der erste Lauf etwas tut

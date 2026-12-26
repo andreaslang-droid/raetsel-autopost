@@ -9,9 +9,9 @@ const font = (paket, datei, familie, w) => `@font-face{font-family:"${familie}";
 export const fonts = () => [font('anton', 'anton-latin-400-normal.woff2', 'Anton', 400),
   ...[600, 700].map(w => font('libre-franklin', `libre-franklin-latin-${w}-normal.woff2`, 'Libre Franklin', w))].join('');
 
-// Vorlage laden, Schriften einsetzen und auf einer neuen Seite öffnen
-export async function seite(browser, datei) {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+// Vorlage laden, Schriften einsetzen und auf einer neuen Seite öffnen (Standard: Hochformat für Shorts)
+export async function seite(browser, datei, groesse = { width: 1080, height: 1920 }) {
+  const page = await browser.newPage({ viewport: groesse });
   await page.setContent(readFileSync(datei, 'utf8').replace('/*FONTS*/', fonts));
   await page.evaluate(() => Promise.all(['400 20px Anton', '600 20px "Libre Franklin"', '700 20px "Libre Franklin"'].map(x => document.fonts.load(x))));
   return page;
@@ -36,12 +36,12 @@ export function ton(dauer, datei, schlag) {
 }
 
 // Seite Bild für Bild abfotografieren (window.zeige(t)) und mit Ton zu einer MP4 zusammensetzen.
-// Mit stimme (WAV-Datei) wird die Sprache über den leiser gestellten Hintergrundton gelegt.
-export async function rendern(page, dauer, schlag, mp4, { stimme } = {}) {
+// Mit stimme (WAV-Datei) wird die Sprache über den leiser gestellten Hintergrundton gelegt (Lautstärke: hintergrund).
+export async function rendern(page, dauer, schlag, mp4, { stimme, hintergrund = 0.3 } = {}) {
   const wav = mp4.replace(/\.mp4$/, '.wav');
   ton(dauer, wav, schlag);
   const tonspur = stimme
-    ? ['-i', stimme, '-filter_complex', '[1:a]volume=0.3[h];[2:a]aresample=44100,loudnorm=I=-12:TP=-1.5:LRA=11[s];[h][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=0[a]', '-map', '0:v', '-map', '[a]']
+    ? ['-i', stimme, '-filter_complex', `[1:a]volume=${hintergrund}[h];[2:a]aresample=44100,loudnorm=I=-12:TP=-1.5:LRA=11[s];[h][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=0[a]`, '-map', '0:v', '-map', '[a]']
     : [];
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', wav, ...tonspur,
     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',

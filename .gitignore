@@ -1,2 +1,4 @@
 node_modules/
 ausgabe/
+stimme-cache/
+.DS_Store

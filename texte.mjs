@@ -169,3 +169,148 @@ export const LOESUNG = {
     post: `Ein Hinweis lügt – aber welcher? 🔍\n\nSo löst du den 5-Minuten-Fall Schritt für Schritt: Widerspruch finden, Lüge entlarven, Täter überführen. Am Beispiel „Der verschwundene Korkenzieher“.\n\nMerke: Widerspricht ein Hinweis zwei anderen, ist er die Lüge.\n\nJeden Tag ein neuer Fall, kostenlos und ohne Anmeldung: Link im Profil. Wie viele Hinweise brauchst du? Schreib es in die Kommentare!\n\n#rätsel #krimi #logikrätsel #krimirätsel #lösungsweg #detektiv #knobeln #denksport`
   }
 };
+
+// Langes Erklärvideo für YouTube (Querformat, manuell hochladen). Stimme: Google Cloud TTS de-DE-Chirp3-HD-Leda.
+// text = Untertitel, sprache = abweichende Aussprache. zeilen: [Text, ab Satz Nr., Zeichen davor].
+// kapitel = Kapitelmarke für die YouTube-Beschreibung.
+const sicher = [ja(0, 'ort', 0, -1), ja(2, 'ort', 2, -1), ja(2, 'ding', 2, -1), ja(1, 'ding', 1, -1)];
+export const LANGVIDEO = {
+  de: {
+    version: 'v1',
+    titel: 'Ein Hinweis lügt – wer war’s? So funktioniert der 5-Minuten-Fall (Krimi-Logikrätsel erklärt)',
+    t: { luege: 'LÜGE', taeter: 'Täter', orte: 'Orte', dinge: 'Gegenstände', adresse: 'mystery.logickiosk.com',
+      ende1: 'Jeden Tag ein neuer Fall. Kostenlos und ohne Anmeldung.', ende2: 'Link in der Videobeschreibung' },
+    szenen: [
+      { kapitel: 'Einleitung', art: 'titel', marke: 'Krimi-Logikrätsel', titel: 'Einer lügt.\nWer war’s?', text: 'Der 5-Minuten-Fall: das tägliche Krimirätsel zum Mitraten', saetze: [
+        { text: 'Vier Verdächtige, sechs Hinweise – und einer davon ist gelogen.' },
+        { text: 'Kannst du trotzdem herausfinden, wer es war?' },
+        { text: 'Willkommen beim 5-Minuten-Fall, dem täglichen Krimirätsel zum Mitraten.', sprache: 'Willkommen beim Fünf-Minuten-Fall, dem täglichen Krimirätsel zum Mitraten.' },
+        { text: 'In diesem Video erkläre ich dir die Regeln, wir lösen zusammen einen Fall, und am Ende bekommst du die besten Tipps, um möglichst viele Punkte zu sammeln.' }] },
+      { kapitel: 'Was ist der 5-Minuten-Fall?', art: 'punkte', marke: 'Was ist das?', titel: 'Jeden Tag ein neuer Fall', figuren: false,
+        zeilen: [['Jeden Tag um Mitternacht ein neuer Fall', 1, '1'], ['Kostenlos und ohne Anmeldung', 2, '2'], ['Im Browser, auf Handy und Computer', 2, '3'], ['In wenigen Minuten gelöst', 3, '4']], saetze: [
+        { text: 'Der 5-Minuten-Fall ist ein Logikrätsel im Krimi-Gewand.', sprache: 'Der Fünf-Minuten-Fall ist ein Logikrätsel im Krimi-Gewand.' },
+        { text: 'Jeden Tag um Mitternacht wartet ein neuer Fall auf dich.' },
+        { text: 'Du spielst kostenlos und ohne Anmeldung, direkt im Browser, auf dem Handy oder am Computer.' },
+        { text: 'Und wie der Name schon sagt: Für einen Fall brauchst du meist nur ein paar Minuten.' },
+        { text: 'Perfekt für die Kaffeepause oder den Weg zur Arbeit.' }] },
+      { kapitel: 'Die Regeln', art: 'punkte', marke: 'Die Regeln', titel: '4 Verdächtige.\n4 Orte. 4 Gegenstände.',
+        zeilen: [['Vier Verdächtige', 1], ['Jede Person an einem anderen Ort', 2], ['Jede mit einem anderen Gegenstand', 3]], saetze: [
+        { text: 'Jeder Fall beginnt gleich: Etwas ist passiert.' },
+        { text: 'Es gibt vier Verdächtige.' },
+        { text: 'Zur Tatzeit war jede Person an einem anderen Ort,' },
+        { text: 'und jede hatte einen anderen Gegenstand dabei.' },
+        { text: 'Kein Ort und kein Gegenstand kommt doppelt vor.' }] },
+      { art: 'punkte', marke: 'Die heiße Spur', titel: 'Wer am Tatort war,\nhat es getan.', spur: 'Heiße Spur: im Weinkeller', spurAb: 0, saetze: [
+        { text: 'Oben im Fall steht immer die heiße Spur, zum Beispiel: im Weinkeller.' },
+        { text: 'Die wichtigste Regel lautet: Wer an diesem Ort war, hat es getan.' },
+        { text: 'Du musst also nicht nach Motiven suchen, sondern nur herausfinden, wer an diesem einen Ort war.' }] },
+      { art: 'punkte', marke: 'Die Hinweise', titel: '6 Hinweise.\nGenau einer lügt.', figuren: false,
+        zeilen: [['Ein Hinweis ist sofort sichtbar', 1, '1'], ['Bis zu fünf weitere kannst du aufdecken', 1, '+5'], ['Genau einer der sechs ist gelogen', 2, '!']], saetze: [
+        { text: 'Um das herauszufinden, bekommst du Hinweise.' },
+        { text: 'Einen Hinweis siehst du sofort, bis zu fünf weitere kannst du nacheinander aufdecken.' },
+        { text: 'Aber Vorsicht: Genau einer der sechs Hinweise ist gelogen.' },
+        { text: 'Das ist der Kniff an diesem Rätsel. Du darfst nicht jedem Hinweis blind vertrauen.' }] },
+      { art: 'punkte', marke: 'Notieren und anklagen', titel: 'Zwei Versuche.',
+        zeilen: [['Notizraster: × für nein, ✓ für ja', 0, '✓'], ['Person antippen, dann „Anklagen“', 2, '›'], ['Du hast zwei Versuche', 3, '2']], saetze: [
+        { text: 'Damit du den Überblick behältst, gibt es ein Notizraster.' },
+        { text: 'Ein Tipp auf ein Feld setzt ein Kreuz für Nein, zwei Tipps setzen einen Haken für Ja.' },
+        { text: 'Wenn du dir sicher bist, tippst du auf eine Person und dann auf Anklagen.' },
+        { text: 'Dafür hast du zwei Versuche.' }] },
+      { kapitel: 'Punkte sammeln', art: 'punkte', marke: 'Punkte', titel: 'Je weniger Hinweise,\ndesto mehr Punkte.', figuren: false,
+        zeilen: [['Mit 1 Hinweis gelöst: 100 Punkte', 1, '100'], ['Jeder weitere Hinweis: minus 12', 2, '−12'], ['Zweiter Versuch: minus 25', 3, '−25'], ['Alle 6 Hinweise, erster Versuch: 40 Punkte', 4, '40']], saetze: [
+        { text: 'Und jetzt wird es spannend: Es geht um Punkte.' },
+        { text: 'Wer den Fall mit nur einem einzigen Hinweis löst, bekommt 100 Punkte.', sprache: 'Wer den Fall mit nur einem einzigen Hinweis löst, bekommt hundert Punkte.' },
+        { text: 'Jeder weitere Hinweis, den du aufdeckst, kostet 12 Punkte.', sprache: 'Jeder weitere Hinweis, den du aufdeckst, kostet zwölf Punkte.' },
+        { text: 'Brauchst du den zweiten Versuch, kostet das noch einmal 25 Punkte.', sprache: 'Brauchst du den zweiten Versuch, kostet das noch einmal fünfundzwanzig Punkte.' },
+        { text: 'Deckst du alle sechs Hinweise auf und liegst gleich richtig, bleiben also 40 Punkte.', sprache: 'Deckst du alle sechs Hinweise auf und liegst gleich richtig, bleiben also vierzig Punkte.' },
+        { text: 'Die große Frage ist jeden Tag: Wie früh traust du dich anzuklagen?' }] },
+      { kapitel: 'Beispiel: Der verschwundene Korkenzieher', art: 'fall', marke: 'Beispiel', spurAb: 2, saetze: [
+        { text: 'Genug Theorie. Lösen wir zusammen einen Fall.' },
+        { text: 'Der verschwundene Korkenzieher: Beim Weinabend in der Villa ist der Korkenzieher verschwunden. Ohne ihn bleibt jede Flasche zu.' },
+        { text: 'Die heiße Spur führt in den Weinkeller.' },
+        { text: 'Wer im Weinkeller war, hat es getan.' }] },
+      { art: 'personen', marke: 'Beispiel', titel: '4 Verdächtige', listenAb: [1, 2], saetze: [
+        { text: 'Verdächtig sind Frau Adler, Herr Sommer, Frau Nowak und Herr Falk.' },
+        { text: 'Die Orte sind der Wintergarten, der Weinkeller, die Bibliothek und die Terrasse.' },
+        { text: 'Und die Gegenstände: ein Regenschirm, eine Taschenlampe, ein Opernglas und ein Koffer.' }] },
+      { art: 'hinweise', marke: 'Die 6 Hinweise', titel: 'Genau einer lügt.', aufdecken: true, saetze: [
+        { text: 'Im Spiel deckst du die Hinweise nach und nach auf. Für das Beispiel schauen wir uns gleich alle sechs an.' },
+        { text: 'Lies sie in Ruhe durch.' },
+        { text: 'Wenn du magst, halte das Video jetzt kurz an und versuch es selbst. Welcher Hinweis ist gelogen?' }] },
+      { kapitel: 'Lösungsweg', art: 'hinweise', marke: 'Schritt 1', titel: 'Such den Widerspruch.', fokus: [[2, 1], [0, 2], [3, 3]], saetze: [
+        { text: 'Schritt eins: Such nach Hinweisen, die nicht zusammenpassen.' },
+        { text: 'Hinweis 3 sagt: Frau Adler war in der Bibliothek.', sprache: 'Hinweis drei sagt: Frau Adler war in der Bibliothek.' },
+        { text: 'Hinweis 1 sagt aber: Frau Adler war im Wintergarten. Beides kann nicht stimmen.', sprache: 'Hinweis eins sagt aber: Frau Adler war im Wintergarten. Beides kann nicht stimmen.' },
+        { text: 'Und es kommt noch besser: Laut Hinweis 4 war Frau Nowak in der Bibliothek. Dort kann aber nur eine Person gewesen sein.', sprache: 'Und es kommt noch besser: Laut Hinweis vier war Frau Nowak in der Bibliothek. Dort kann aber nur eine Person gewesen sein.' }] },
+      { art: 'hinweise', marke: 'Schritt 1', titel: 'Wer widerspricht zweimal?', fokus: [[2, 0], [0, 0], [3, 0]], luegeAb: 3, saetze: [
+        { text: 'Hinweis 3 widerspricht also gleich zwei anderen Hinweisen.', sprache: 'Hinweis drei widerspricht also gleich zwei anderen Hinweisen.' },
+        { text: 'Überleg mal: Wäre Hinweis 1 die Lüge, dann würden sich Hinweis 3 und 4 immer noch widersprechen.', sprache: 'Überleg mal: Wäre Hinweis eins die Lüge, dann würden sich Hinweis drei und vier immer noch widersprechen.' },
+        { text: 'Dann gäbe es zwei Lügen, und das ist nicht erlaubt.' },
+        { text: 'Also muss Hinweis 3 die Lüge sein.', sprache: 'Also muss Hinweis drei die Lüge sein.' },
+        { text: 'Das Schöne daran: Ab jetzt wissen wir, dass alle anderen Hinweise stimmen.' }] },
+      { art: 'raster', marke: 'Schritt 2', titel: 'Trag ein, was sicher ist.', haken: [ja(0, 'ort', 0, 1), ja(2, 'ort', 2, 3), ja(2, 'ding', 2, 3), ja(1, 'ding', 1, 4)], saetze: [
+        { text: 'Schritt zwei: Trag alles ins Raster ein, was sicher ist.' },
+        { text: 'Frau Adler war im Wintergarten. Das gibt einen Haken.' },
+        { text: 'Damit scheiden für sie alle anderen Orte aus, und für alle anderen der Wintergarten. Das sind die Kreuze.' },
+        { text: 'Frau Nowak war in der Bibliothek und hatte das Opernglas dabei.' },
+        { text: 'Und Herr Sommer hatte die Taschenlampe.' }] },
+      { art: 'raster', marke: 'Schritt 3', titel: 'Schau, was übrig bleibt.', haken: [...sicher, ja(3, 'ding', 3, 4), ja(3, 'ort', 3, 4), ja(0, 'ding', 0, 5)], saetze: [
+        { text: 'Schritt drei: Schau, was übrig bleibt.' },
+        { text: 'Regenschirm und Koffer sind noch frei, und nur Frau Adler und Herr Falk haben noch keinen Gegenstand.' },
+        { text: 'Hinweis 5 sagt: Wer den Koffer dabeihatte, war auf der Terrasse.', sprache: 'Hinweis fünf sagt: Wer den Koffer dabeihatte, war auf der Terrasse.' },
+        { text: 'Frau Adler war aber im Wintergarten. Sie kann den Koffer also nicht gehabt haben.' },
+        { text: 'Damit hatte Herr Falk den Koffer, und er war auf der Terrasse.' },
+        { text: 'Für Frau Adler bleibt der Regenschirm.' }] },
+      { art: 'raster', marke: 'Schritt 4', titel: 'Wer war im Weinkeller?', hell: 1, hellAb: 0, haken: [...sicher, ja(3, 'ding', 3, -1), ja(3, 'ort', 3, -1), ja(0, 'ding', 0, -1), ja(1, 'ort', 1, 2)], saetze: [
+        { text: 'Schritt vier: die heiße Spur.' },
+        { text: 'Wintergarten, Bibliothek und Terrasse sind vergeben. Frei ist nur noch der Weinkeller.' },
+        { text: 'Und die einzige Person ohne Ort ist Herr Sommer.' }] },
+      { art: 'loesung', titel: 'Herr Sommer\nwar es!', saetze: [
+        { text: 'Herr Sommer war im Weinkeller, also genau an der heißen Spur.' },
+        { text: 'Er hat den Korkenzieher genommen. Fall gelöst!' }] },
+      { art: 'punkte', marke: 'Rückblick', titel: 'Wie viele Hinweise\nbraucht man?', figuren: false,
+        zeilen: [['Hinweis 6 war gar nicht nötig', 0, '6'], ['5 Hinweise: eindeutig, 52 Punkte', 1, '52'], ['4 Hinweise: Sommer oder Falk?', 2, '?'], ['Mutig geraten: 64 Punkte – oder 39', 3, '64']], saetze: [
+        { text: 'Kleiner Rückblick: Hinweis 6 hätten wir gar nicht gebraucht.', sprache: 'Kleiner Rückblick: Hinweis sechs hätten wir gar nicht gebraucht.' },
+        { text: 'Mit fünf Hinweisen war der Fall schon eindeutig. Das hätte 52 Punkte gebracht.', sprache: 'Mit fünf Hinweisen war der Fall schon eindeutig. Das hätte zweiundfünfzig Punkte gebracht.' },
+        { text: 'Nach vier Hinweisen wäre nur noch offen gewesen: Herr Sommer oder Herr Falk?' },
+        { text: 'Wer da mutig rät und richtig liegt, bekommt 64 Punkte. Wer danebenliegt, braucht den zweiten Versuch und hat noch 39.', sprache: 'Wer da mutig rät und richtig liegt, bekommt vierundsechzig Punkte. Wer danebenliegt, braucht den zweiten Versuch und hat noch neununddreißig.' }] },
+      { kapitel: 'Tipps', art: 'punkte', marke: 'Tipps', titel: 'So wirst du besser.', figuren: false,
+        zeilen: [['Such zuerst nach Widersprüchen', 1, '1'], ['Kein Widerspruch? Nimm probeweise eine Lüge an', 2, '2'], ['Nutze das Notizraster', 3, '3'], ['Nur die heiße Spur zählt', 4, '4']], saetze: [
+        { text: 'Hier noch die wichtigsten Tipps auf einen Blick.' },
+        { text: 'Erstens: Such zuerst nach Widersprüchen. Zwei Hinweise, die nicht zusammenpassen, verraten dir, wo die Lüge steckt.' },
+        { text: 'Zweitens: Findest du keinen Widerspruch, nimm probeweise an, ein bestimmter Hinweis sei gelogen, und prüf, ob der Rest zusammenpasst.' },
+        { text: 'Drittens: Nutze das Notizraster. Jedes Kreuz grenzt die Möglichkeiten weiter ein.' },
+        { text: 'Und viertens: Denk an die heiße Spur. Du musst nicht alles wissen, nur wer an diesem einen Ort war.' }] },
+      { kapitel: 'Hilfe, wenn du nicht weiterkommst', art: 'punkte', marke: 'Hilfe', titel: 'Kommst du nicht weiter?', figuren: false,
+        zeilen: [['„Lüge eingrenzen“: minus 10 Punkte', 1, '−10'], ['„Lüge verraten“: minus 20 Punkte', 2, '−20'], ['Aufgeben: 0 Punkte, dafür der ganze Lösungsweg', 3, '0']], saetze: [
+        { text: 'Und wenn du mal gar nicht weiterkommst? Dann gibt es Hilfe.' },
+        { text: 'Lüge eingrenzen nennt dir für zehn Punkte zwei Hinweise, von denen einer gelogen ist.' },
+        { text: 'Lüge verraten zeigt dir direkt die Lüge, für insgesamt zwanzig Punkte.' },
+        { text: 'Und wenn gar nichts mehr geht, kannst du aufgeben. Dann gibt es keine Punkte, aber du siehst Schritt für Schritt, wie man auf die Lösung gekommen wäre, genau wie in diesem Video.' }] },
+      { kapitel: 'Jeden Tag ein neuer Fall', art: 'punkte', marke: 'Jeden Tag', titel: 'Sammle Punkte.\nJeden Tag.', figuren: false,
+        zeilen: [['Neuer Fall um Mitternacht', 0, '1'], ['Serie: Tag für Tag dranbleiben', 1, '2'], ['Vergleich: Wie schneidest du ab?', 2, '3'], ['Die letzten 7 Tage nachspielen', 3, '4'], ['Ergebnis mit Freunden teilen', 4, '5']], saetze: [
+        { text: 'Das Beste zum Schluss: Jeden Tag um Mitternacht gibt es einen neuen Fall.' },
+        { text: 'Löst du jeden Tag einen Fall, wächst deine Serie. Wie viele Tage schaffst du am Stück?' },
+        { text: 'Nach jedem Fall siehst du, wie viele heute schon mitgerätselt haben und wie du im Vergleich zu den anderen abschneidest.' },
+        { text: 'Einen Tag verpasst? Die Fälle der letzten sieben Tage kannst du nachspielen.' },
+        { text: 'Und dein Ergebnis kannst du mit Freunden teilen, ohne die Lösung zu verraten.' }] },
+      { kapitel: 'Jetzt mitspielen', art: 'ende', titel: 'Jetzt bist du dran!', linkAb: 1, saetze: [
+        { text: 'Jetzt bist du dran!' },
+        { text: 'Den heutigen Fall findest du auf mystery.logickiosk.com. Den Link findest du auch in der Videobeschreibung.', sprache: 'Den heutigen Fall findest du auf mystery punkt logic kiosk punkt com. Den Link findest du auch in der Videobeschreibung.' },
+        { text: 'Schreib mir in die Kommentare, mit wie vielen Hinweisen du das Beispiel gelöst hättest.' },
+        { text: 'Und wenn dir das Video gefallen hat, abonniere den Kanal. Viel Spaß beim Ermitteln!' }] }
+    ],
+    beschreibung: (seite, kapitel) => `Ein Hinweis lügt – aber welcher? 🔍 In diesem Video erkläre ich dir den 5-Minuten-Fall, das tägliche Krimi-Logikrätsel: die Regeln, ein komplettes Beispiel mit Lösungsweg und die besten Tipps für möglichst viele Punkte.
+
+▶ Jetzt mitspielen, kostenlos und ohne Anmeldung: ${seite}
+
+Jeden Tag um Mitternacht ein neuer Fall: 4 Verdächtige, 4 Orte, 4 Gegenstände und 6 Hinweise – genau einer davon ist gelogen. Wer am Ort der heißen Spur war, hat es getan. Je weniger Hinweise du brauchst, desto mehr Punkte bekommst du.
+
+Kapitel:
+${kapitel}
+
+Mit wie vielen Hinweisen hättest du das Beispiel gelöst? Schreib es in die Kommentare!
+
+#rätsel #krimi #logikrätsel #krimirätsel #denksport #knobeln #detektiv`
+  }
+};
