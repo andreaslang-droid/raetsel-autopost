@@ -2,7 +2,13 @@ name: Rätselvideo
 
 on:
   schedule:
-    - cron: '17 3 * * *' # 03:17 UTC = 4:17 Uhr (Winter) oder 5:17 Uhr (Sommer) in Deutschland, vor dem Posten um 6:00
+    # Drei Startzeiten, weil GitHub geplante Läufe manchmal ausfallen lässt. Nur der erste tut etwas,
+    # die anderen sehen in gepostet.json, dass heute schon eingeplant ist (Job „pruefen“).
+    # Zusätzlich stößt der Cloudflare-Worker des Spiels den Workflow um 03:17 UTC an.
+    # UTC: im Winter +1, im Sommer +2 Stunden; alle Zeiten liegen vor dem Posten um 6:00 deutscher Zeit.
+    - cron: '17 2 * * *'
+    - cron: '17 3 * * *'
+    - cron: '47 3 * * *'
   workflow_dispatch:
     inputs:
       modus:
@@ -26,9 +32,23 @@ concurrency:
   group: raetselvideo
 
 jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      erledigt: ${{ steps.p.outputs.erledigt }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: node erledigt.mjs
+        env:
+          # täglicher Lauf: geplant oder Modus „posten“ ohne Sonderwünsche (so startet ihn auch der Worker)
+          TAEGLICH: ${{ github.event_name == 'schedule' || (inputs.modus == 'posten' && inputs.nur_dienst == '' && inputs.um == '') }}
+
   video:
-    # Der tägliche Lauf startet erst, wenn die Variable AUTOPOST auf true steht
-    if: github.event_name != 'schedule' || vars.AUTOPOST == 'true'
+    needs: pruefen
+    # Der tägliche Lauf startet erst, wenn die Variable AUTOPOST auf true steht, und nur, wenn heute noch etwas fehlt
+    if: (github.event_name != 'schedule' || vars.AUTOPOST == 'true') && needs.pruefen.outputs.erledigt != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

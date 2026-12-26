@@ -15,5 +15,6 @@
   - YouTube erlaubt diesem Kanal derzeit nur 1 Post pro Tag: Sondervideos verdrängen dort das Fallvideo
 - `werkzeug.mjs` enthält Schriften, Ton und das Zusammensetzen der Videos
 - `gepostet.json` merkt sich, was schon eingeplant ist (nicht löschen)
+- Täglicher Lauf: startet um 02:17, 03:17 und 03:47 UTC und zusätzlich vom Cloudflare-Worker des Spiels angestoßen (03:17 UTC, Secret `AUTOPOST_TOKEN` dort). `erledigt.mjs` sorgt dafür, dass nur der erste Lauf etwas tut
 
 Lokal testen: `npm ci`, `npx playwright install chromium`, dann `node video.mjs --beispiel` oder `node erklaer.mjs` (braucht ffmpeg).
