@@ -65,6 +65,10 @@ if (process.argv.includes('--kanaele')) {
         if (!META[k.service]) throw new Error(`Dienst ${k.service} wird nicht unterstützt`);
         const zeit = um ? berlin(um[0], um[1]) : f.sofort ? new Date() : berlin(f.tag, cfg.uhrzeit[sprache]);
         const spaeter = zeit > new Date(Date.now() + 5 * 60000);
+        // Dienste, die Buffer gerade nicht für später einplanen lässt (config.json „sofortPosten“, z. B. YouTube im
+        // Free-Plan seit 2026-12-29): kein Fehler, sondern später sofort posten. Das erledigt der Lauf, den der Worker
+        // um 06:15 Uhr anstößt; er holt zugleich alles nach, was nachts fehlgeschlagen ist.
+        if (spaeter && !um && cfg.sofortPosten?.includes(k.service)) { console.log(`Später sofort: ${k.service} ${k.name} (nach ${zeit.toISOString()})`); continue; }
         const input = {
           channelId: id, text: f.post, schedulingType: 'automatic',
           mode: spaeter ? 'customScheduled' : 'shareNow', ...(spaeter && { dueAt: zeit.toISOString() }),

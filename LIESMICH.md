@@ -13,6 +13,7 @@
   - Nur lokal erzeugbar (Stimme: Piper mit „Thorsten“, CC0): `PIPER=<python mit piper-tts> PIPER_STIMME=<de_DE-thorsten-high.onnx> node loesung.mjs`
   - Das fertige Video liegt in `fertig/` und wird committet; Posten (sofort): Workflow-Modus `loesungsvideo-posten`
   - YouTube erlaubt diesem Kanal derzeit nur 1 Post pro Tag: Sondervideos verdrängen dort das Fallvideo
+  - Buffer lässt YouTube im Free-Plan seit dem 29.12.2026 nicht mehr für später einplanen („Automatic publishing to YouTube is not available on the Free plan right now“), sofort posten geht. Deshalb steht `youtube` in `config.json` unter `sofortPosten`: Der Nachtlauf lässt YouTube aus, der Lauf um 06:15 Uhr (vom Worker des Spiels angestoßen) postet es sofort und holt alles nach, was nachts fehlgeschlagen ist. Erlaubt Buffer das Einplanen wieder, `youtube` dort entfernen.
 - `lang.mjs` und `lang.html` erzeugen das lange Erklärvideo für YouTube (Querformat 1920×1080, wird **manuell** hochgeladen, nicht über Buffer). Skript in `texte.mjs` unter `LANGVIDEO`
   - Stimme: Google Cloud Text-to-Speech `de-DE-Chirp3-HD-Leda`. API-Schlüssel im macOS-Schlüsselbund (`security add-generic-password -a "$USER" -s google-tts -w`) oder in `GOOGLE_TTS_KEY`, nie in einer Datei
   - `node lang.mjs` erzeugt `fertig/lang-<version>-de.mp4`, ein Vorschaubild (`.png`) und Titel, Beschreibung und Kapitel für YouTube (`.txt`)
