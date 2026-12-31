@@ -3,7 +3,7 @@ export const TEXTE = {
   de: {
     // Kurze Frage über dem Falltitel im ersten Bild
     hooks: ['Wer war es?', 'Wer lügt hier?', 'Wer steckt dahinter?', '4 Verdächtige. 1 Lüge.', 'Löst du diesen Fall?'],
-    fall: 'Fall', spur: 'Heiße Spur', frage: 'Wer dort war, hat es getan.',
+    fall: 'Fall', spur: 'Heiße Spur', band: 'TATORT · NICHT BETRETEN ·', frage: 'Wer dort war, hat es getan.',
     hinweis: 'Hinweis 1 von 6', tatortZeile: 'Tatort', warnung: 'Aber: Genau einer der sechs Hinweise ist gelogen.',
     cta: 'Wen verdächtigst du?', cta2: 'Schreib es in die Kommentare.', link: 'Hinweise 2–6 + Auflösung:\nLink im Profil', gratis: 'Jeden Tag ein neuer Fall',
     // Beschreibung unter dem Video
@@ -35,7 +35,7 @@ export const TEXTE = {
   },
   en: {
     hooks: ['Who did it?', 'Who is lying?', 'Who is behind it?', '4 suspects. 1 lie.', 'Can you solve this case?'],
-    fall: 'Case', spur: 'Hot lead', frage: 'Whoever was there did it.',
+    fall: 'Case', spur: 'Hot lead', band: 'CRIME SCENE · DO NOT CROSS ·', frage: 'Whoever was there did it.',
     hinweis: 'Clue 1 of 6', tatortZeile: 'Crime scene', warnung: 'But: exactly one of the six clues is a lie.',
     cta: 'Who do you suspect?', cta2: 'Tell us in the comments.', link: 'Clues 2–6 + solution:\nlink in bio', gratis: 'A new case every day',
     teaser: [

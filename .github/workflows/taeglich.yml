@@ -102,6 +102,11 @@ jobs:
         id: pages
         uses: actions/deploy-pages@v5
 
+      - name: Neuesten Stand holen
+        # Ein verspäteter Lauf kennt sonst nicht, was andere Läufe inzwischen eingeplant haben, und plant doppelt
+        if: env.POSTEN == 'true'
+        run: git fetch -q origin main && git checkout origin/main -- gepostet.json
+
       - name: Bei Buffer einplanen
         if: env.POSTEN == 'true'
         run: node posten.mjs
@@ -117,4 +122,4 @@ jobs:
           git config user.name "raetsel-bot"
           git config user.email "raetsel-bot@users.noreply.github.com"
           git add gepostet.json
-          git diff --cached --quiet || (git commit -m "Eingeplant: $(date -u +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "Eingeplant: $(date -u +%F)" && git pull -q --rebase origin main && git push)

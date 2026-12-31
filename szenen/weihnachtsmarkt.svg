@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140e19"/><stop offset=".7" stop-color="#2c2036"/><stop offset="1" stop-color="#3b2b44"/>
+    </linearGradient>
+    <radialGradient id="schein" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd25a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd25a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ringel" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#b8243a"/><rect y="24" width="40" height="12" fill="#f3ead8"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#himmel)"/>
+  <!-- Mond und Sterne -->
+  <circle cx="860" cy="560" r="62" fill="#f3e2a6"/><circle cx="884" cy="546" r="58" fill="#1d1524"/>
+  <g fill="#f3e2a6"><circle cx="120" cy="620" r="4"/><circle cx="300" cy="560" r="3"/><circle cx="700" cy="640" r="3"/><circle cx="980" cy="700" r="4"/><circle cx="210" cy="760" r="3"/><circle cx="620" cy="540" r="2.5"/></g>
+  <!-- Altstadt im Hintergrund -->
+  <g fill="#33263d">
+    <path d="M0 1080 V880 l70-70 70 70 V840 h60 v-60 l50-60 50 60 v60 h40 V900 l80-80 80 80 v180z"/>
+    <path d="M600 1080 V860 l60-60 60 60 v-40 h70 V700 l40-70 40 70 v120 h60 V880 l75-75 75 75 v200z"/>
+  </g>
+  <g fill="#e8b10f" opacity=".75">
+    <rect x="40" y="920" width="22" height="30"/><rect x="100" y="960" width="22" height="30"/><rect x="230" y="800" width="18" height="26"/>
+    <rect x="390" y="930" width="22" height="30"/><rect x="430" y="980" width="22" height="30"/><rect x="640" y="900" width="22" height="30"/>
+    <rect x="830" y="760" width="18" height="26"/><rect x="900" y="920" width="22" height="30"/><rect x="960" y="970" width="22" height="30"/>
+  </g>
+  <!-- Lichterkette quer über den Platz -->
+  <path d="M0 860 Q270 960 540 880 T1080 900" fill="none" stroke="#120c16" stroke-width="4"/>
+  <g fill="#ffd25a">
+    <circle cx="60" cy="883" r="9"/><circle cx="160" cy="915" r="9"/><circle cx="260" cy="930" r="9"/><circle cx="360" cy="922" r="9"/><circle cx="460" cy="898" r="9"/>
+    <circle cx="620" cy="868" r="9"/><circle cx="720" cy="862" r="9"/><circle cx="820" cy="875" r="9"/><circle cx="920" cy="895" r="9"/><circle cx="1020" cy="903" r="9"/>
+  </g>
+
+  <!-- Glockengestell mit der eingesockten Glocke -->
+  <g fill="#5b3b26" stroke="#2a1b12" stroke-width="6">
+    <rect x="378" y="1000" width="34" height="440"/><rect x="668" y="1000" width="34" height="440"/>
+    <rect x="350" y="984" width="380" height="40"/>
+    <path d="M350 984 L540 900 L730 984z"/>
+  </g>
+  <path d="M340 986 L540 896 L740 986" fill="none" stroke="#f3ead8" stroke-width="14" stroke-linecap="round"/>
+  <g id="glocke">
+    <rect x="532" y="1024" width="16" height="34" fill="#2a1b12"/>
+    <!-- Glocke unter der Socke: nur der Rand schaut heraus -->
+    <path d="M440 1258 Q540 1240 640 1258 L652 1282 Q540 1300 428 1282z" fill="#e8b10f" stroke="#7a5a10" stroke-width="5"/>
+    <circle cx="540" cy="1300" r="16" fill="#c8930c" stroke="#7a5a10" stroke-width="4"/>
+    <!-- Die Wollsocke -->
+    <path d="M470 1062 Q540 1046 610 1062 L640 1262 Q540 1280 440 1262z" fill="url(#ringel)" stroke="#5e1020" stroke-width="5"/>
+    <path d="M466 1060 Q540 1040 614 1060 L618 1100 Q540 1084 462 1100z" fill="#f3ead8" stroke="#5e1020" stroke-width="5"/>
+    <g stroke="#cfc2a8" stroke-width="4"><path d="M480 1056v40"/><path d="M500 1052v40"/><path d="M520 1050v40"/><path d="M540 1049v40"/><path d="M560 1050v40"/><path d="M580 1052v40"/><path d="M600 1056v40"/></g>
+    <!-- Ferse und Spitze hängen schlaff an der Seite -->
+    <path d="M626 1170 q70 10 74 64 q2 40 -40 44 l-22 -18z" fill="#f3ead8" stroke="#5e1020" stroke-width="5"/>
+  </g>
+  <!-- Notenzeichen mit Kreuz: die Glocke schweigt -->
+  <g fill="none" stroke="#f3ead8" stroke-width="7" stroke-linecap="round" opacity=".9">
+    <path d="M760 1090 v-60 l40 -10 v60"/><circle cx="748" cy="1092" r="13" fill="#f3ead8"/><circle cx="788" cy="1082" r="13" fill="#f3ead8"/>
+    <path d="M730 1010 l90 100" stroke="#b8243a" stroke-width="10"/>
+  </g>
+
+  <!-- Tannen hinter der Bude -->
+  <g fill="#1a2a24" stroke="#0e1713" stroke-width="4">
+    <path d="M250 1230 l50-110 h-22 l40-80 h-18 l35-70 35 70 h-18 l40 80 h-22 l50 110z"/>
+    <path d="M-40 1220 l45-100 h-20 l36-72 h-16 l32-64 32 64 h-16 l36 72 h-20 l45 100z"/>
+  </g>
+  <!-- Linke Bude: Glühwein -->
+  <g>
+    <rect x="20" y="1180" width="300" height="330" fill="#6b4a2f" stroke="#2a1b12" stroke-width="6"/>
+    <path d="M0 1190 L170 1080 L340 1190z" fill="#4a3020" stroke="#2a1b12" stroke-width="6"/>
+    <path d="M0 1190 L170 1080 L340 1190 L320 1200 L170 1104 L20 1200z" fill="#f3ead8"/>
+    <rect x="50" y="1230" width="240" height="140" fill="#2a1b12"/>
+    <rect x="50" y="1230" width="240" height="140" fill="url(#schein)"/>
+    <rect x="30" y="1370" width="280" height="26" fill="#4a3020"/>
+    <g fill="#b8243a" stroke="#2a1b12" stroke-width="4"><rect x="90" y="1330" width="34" height="40" rx="5"/><rect x="150" y="1330" width="34" height="40" rx="5"/><rect x="210" y="1330" width="34" height="40" rx="5"/></g>
+    <g fill="#ffd25a"><circle cx="60" cy="1210" r="7"/><circle cx="110" cy="1206" r="7"/><circle cx="170" cy="1204" r="7"/><circle cx="230" cy="1206" r="7"/><circle cx="280" cy="1210" r="7"/></g>
+  </g>
+
+  <!-- Rechts: das Kinderkarussell, der Tatort -->
+  <g id="karussell">
+    <ellipse cx="900" cy="1500" rx="190" ry="40" fill="#2a1b12"/>
+    <path d="M720 1180 L900 1060 L1080 1180z" fill="#e8b10f" stroke="#2a1b12" stroke-width="6"/>
+    <g fill="#b8243a"><path d="M780 1180 L900 1060 L840 1180z"/><path d="M900 1180 L900 1060 L960 1180z"/><path d="M1020 1180 L900 1060 L1080 1180z"/></g>
+    <path d="M720 1180 q30 26 60 0 q30 26 60 0 q30 26 60 0 q30 26 60 0 q30 26 60 0 q30 26 60 0" fill="#f3ead8" stroke="#2a1b12" stroke-width="5"/>
+    <circle cx="900" cy="1052" r="14" fill="#ffd25a" stroke="#2a1b12" stroke-width="4"/>
+    <g stroke="#c8a24a" stroke-width="10"><path d="M770 1200v290"/><path d="M900 1200v290"/><path d="M1030 1200v290"/></g>
+    <!-- Pferdchen -->
+    <g fill="#f3ead8" stroke="#2a1b12" stroke-width="5"><g transform="translate(800 1330)"><ellipse cx="0" cy="0" rx="58" ry="26"/><path d="M38 -10 q16 -40 30 -52 l8 -16 8 18 q14 8 14 22 l-24 6 q-6 18 -16 34z"/><path d="M-50 4 q-30 6 -36 34 q14 -10 30 -14z"/><path d="M-36 18 l-10 44 M-14 22 l-4 44 M18 22 l6 44 M40 16 l14 42" fill="none" stroke-width="12" stroke-linecap="round"/><circle cx="74" cy="-50" r="4" fill="#2a1b12" stroke="none"/><path d="M-20 -26 q20 -12 40 0 v10 h-40z" fill="#b8243a"/></g><g transform="translate(960 1290)"><ellipse cx="0" cy="0" rx="58" ry="26"/><path d="M38 -10 q16 -40 30 -52 l8 -16 8 18 q14 8 14 22 l-24 6 q-6 18 -16 34z"/><path d="M-50 4 q-30 6 -36 34 q14 -10 30 -14z"/><path d="M-36 18 l-10 44 M-14 22 l-4 44 M18 22 l6 44 M40 16 l14 42" fill="none" stroke-width="12" stroke-linecap="round"/><circle cx="74" cy="-50" r="4" fill="#2a1b12" stroke="none"/><path d="M-20 -26 q20 -12 40 0 v10 h-40z" fill="#b8243a"/></g></g>
+    <path d="M720 1490 h360" stroke="#5b3b26" stroke-width="22"/>
+  </g>
+
+  <!-- Schnee am Boden -->
+  <path d="M0 1480 Q270 1440 540 1480 T1080 1470 V1920 H0z" fill="#e9e2d6"/>
+  <path d="M0 1560 Q300 1520 600 1570 T1080 1550 V1920 H0z" fill="#d9d0c2"/>
+  <!-- Fußspuren zum Gestell -->
+  <g fill="#bdb2a2"><ellipse cx="200" cy="1720" rx="16" ry="9"/><ellipse cx="250" cy="1690" rx="16" ry="9"/><ellipse cx="300" cy="1664" rx="16" ry="9"/><ellipse cx="350" cy="1630" rx="16" ry="9"/><ellipse cx="400" cy="1606" rx="16" ry="9"/><ellipse cx="450" cy="1574" rx="16" ry="9"/></g>
+  <!-- Beweismarker -->
+  <g id="marker">
+    <path d="M200 1560 l40 -70 h20 l40 70z" fill="#e8b10f" stroke="#1f1725" stroke-width="5"/>
+    <text x="250" y="1552" text-anchor="middle" font-family="Anton,sans-serif" font-size="44" fill="#1f1725">1</text>
+  </g>
+</svg>
