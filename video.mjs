@@ -1,7 +1,7 @@
 // Holt den heutigen Fall und erzeugt ausgabe/<Tag>-de.mp4 und -en.mp4
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
-import { TEXTE, postText, grossAnfang } from './texte.mjs';
+import { TEXTE, postText, ytTitel, grossAnfang } from './texte.mjs';
 import { seite, rendern, browserOptionen } from './werkzeug.mjs';
 import { szenenbild } from './szenen.mjs';
 
@@ -29,22 +29,42 @@ async function hole(browser, sprache) {
   } finally { await page.close(); }
 }
 
+// Der heutige Tresor (Einsteiger) für den zweiten Teil. zaehlen=nein: Der Abruf zählt nicht als „geöffnet“.
+// Klappt das nicht, entsteht das Video wie früher nur mit dem Fall.
+async function holeTresor(sprache, tag) {
+  try {
+    const t = beispiel ? JSON.parse(readFileSync(`beispiel/tresor-${sprache}.json`, 'utf8'))
+      : await (await fetch(`${cfg.tresor}/api/tresor?modus=einsteiger&sprache=${sprache}&zaehlen=nein`, { signal: AbortSignal.timeout(20000) })).json();
+    if (t.tag !== tag || !Array.isArray(t.hinweise)) throw new Error(`Tresor passt nicht zum Tag (${t.tag ?? t.fehler})`);
+    const zeilen = t.hinweise.filter(h => h.tipp).slice(0, 3);
+    if (zeilen.length < 3) throw new Error('zu wenige Hinweiszeilen');
+    return { nr: t.nr, ziffern: t.ziffern, zeilen, rest: t.hinweise.length - zeilen.length };
+  } catch (e) {
+    console.warn('Tresor nicht im Video:', e.message);
+    return null;
+  }
+}
+
 const browser = await chromium.launch(browserOptionen());
 const faelle = {};
 for (const sprache of ['de', 'en']) {
-  const f = await hole(browser, sprache), T = TEXTE[sprache];
+  const f = await hole(browser, sprache), T = TEXTE[sprache], tr = await holeTresor(sprache, f.tag);
   const page = await seite(browser, 'vorlage.html');
   const dauer = await page.evaluate(d => window.aufbauen(d), {
-    personen: f.personen, bild: szenenbild(f),
+    personen: f.personen, bild: szenenbild(f), tresor: tr,
     t: { hook: T.hooks[f.nr % T.hooks.length], fallnr: `${T.fall} #${f.nr}`, titel: f.titel, text: f.text, spur: T.spur, tatort: grossAnfang(f.tatort), ort: `${T.tatortZeile}: ${grossAnfang(f.tatort)}`,
-      frage: T.frage, band: T.band, hinweisnr: T.hinweis, hinweis: f.hinweis, warnung: T.warnung, cta: T.cta, cta2: T.cta2, link: T.link, adresse: `${T.gratis}: ${new URL(cfg.seite).host}` }
+      frage: T.frage, band: T.band, hinweisnr: T.hinweis, hinweis: f.hinweis, warnung: T.warnung,
+      kiosk: T.kiosk, kioskZeile: T.kioskZeile, kioskUnten: T.kioskUnten, preis: T.preis, fallName: T.fallName, tresorName: T.tresorName,
+      tresornr: tr ? `${T.tresorName} #${tr.nr}` : '', tresorTitel: tr ? T.tresorTitel(tr.ziffern) : '', tresorText: T.tresorText,
+      tresorMehr: tr ? T.tresorMehr(tr.rest) : '', tresorFrage: T.tresorFrage,
+      cta: T.cta, cta2: tr ? T.cta2 : T.ctaOhne, link: tr ? T.link : T.linkOhne, adresse: new URL(cfg.kiosk).host }
   });
   const name = `${f.tag}-${sprache}`;
   await rendern(page, dauer, await page.evaluate(() => START), `ausgabe/${name}.mp4`);
   await page.close();
   // YouTube wird von Hand hochgeladen (Buffer Free-Plan postet dort nicht mehr): Titel und Beschreibung daneben legen
-  writeFileSync(`ausgabe/${name}-youtube.txt`, `TITEL:\n${`${f.titel} – ${T.hooks[0]} #shorts`.slice(0, 100)}\n\nBESCHREIBUNG:\n${postText(sprache, f)}\n`);
-  faelle[sprache] = { tag: f.tag, titel: f.titel, datei: `${name}.mp4`, post: postText(sprache, f) };
+  writeFileSync(`ausgabe/${name}-youtube.txt`, `TITEL:\n${ytTitel(sprache, f, tr)}\n\nBESCHREIBUNG:\n${postText(sprache, f, tr)}\n`);
+  faelle[sprache] = { tag: f.tag, titel: f.titel, datei: `${name}.mp4`, post: postText(sprache, f, tr) };
   console.log('Fertig:', `${name}.mp4`);
 }
 await browser.close();

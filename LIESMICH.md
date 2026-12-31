@@ -1,6 +1,8 @@
 # Rätselvideo automatisch posten
 
-- `video.mjs` holt den heutigen Fall und erzeugt je ein Video auf Deutsch und Englisch
+- `video.mjs` holt den heutigen Fall und den heutigen Tresor (Einsteiger, `?zaehlen=nein`, damit der Abruf nicht als „geöffnet“ zählt) und erzeugt je ein Video auf Deutsch und Englisch
+  - Ablauf: Logic Kiosk mit beiden Heften, (Schauplatz), Verdächtige, Fall, heiße Spur, Tresor mit drei Hinweiszeilen, Aufruf für beide Rätsel (31 Sekunden, mit Schauplatzbild 35)
+  - Ist der Tresor nicht erreichbar, entsteht das Video wie früher nur mit dem Fall (Texte `ctaOhne`, `linkOhne`)
 - `posten.mjs` plant die Videos über Buffer ein
 - `config.json` enthält Uhrzeiten (deutsche Zeit) und Kanal-IDs
 - `texte.mjs` enthält Einstiege, Beschriftungen, Beschreibungen und Hashtags (wechseln täglich)

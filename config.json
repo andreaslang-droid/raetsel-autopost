@@ -1,5 +1,7 @@
 {
   "seite": "https://mystery.logickiosk.com",
+  "tresor": "https://tresor.logickiosk.com",
+  "kiosk": "https://logickiosk.com",
   "uhrzeit": { "de": "06:00", "en": "07:00" },
   "kanaele": {
     "de": ["6b2e5bba01be4a856cf22867"],

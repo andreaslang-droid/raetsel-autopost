@@ -5,7 +5,13 @@ export const TEXTE = {
     hooks: ['Wer war es?', 'Wer lügt hier?', 'Wer steckt dahinter?', '4 Verdächtige. 1 Lüge.', 'Löst du diesen Fall?'],
     fall: 'Fall', spur: 'Heiße Spur', band: 'TATORT · NICHT BETRETEN ·', frage: 'Wer dort war, hat es getan.',
     hinweis: 'Hinweis 1 von 6', tatortZeile: 'Tatort', warnung: 'Aber: Genau einer der sechs Hinweise ist gelogen.',
-    cta: 'Wen verdächtigst du?', cta2: 'Schreib es in die Kommentare.', link: 'Hinweise 2–6 + Auflösung:\nLink im Profil', gratis: 'Jeden Tag ein neuer Fall',
+    cta: 'Wen verdächtigst du?', cta2: 'Und wie lautet der Code? Schreib beides in die Kommentare.', link: 'Beide Rätsel gratis:\nLink im Profil',
+    // Kiosk-Einstieg und Tresor (nur wenn der Tresor geladen werden konnte; sonst gelten ctaOhne/linkOhne)
+    kiosk: 'Logic Kiosk', kioskZeile: 'Zwei Rätsel. Jeden Tag neu.', kioskUnten: 'Gratis auf logickiosk.com', preis: '0,00 €',
+    fallName: 'Der 5\u2011Minuten\u2011Fall', tresorName: 'Der Tresor', ytTresor: 'Tresor-Code – Löst du beide?',
+    tresorTitel: (n) => `Knacke den ${n}-stelligen Code.`, tresorText: 'Jede Ziffer kommt nur einmal vor. Diese Versuche gab es schon:',
+    tresorMehr: (n) => `${n} weitere Hinweise warten im Spiel.`, tresorFrage: 'Wie lautet der Code?',
+    ctaOhne: 'Schreib es in die Kommentare.', linkOhne: 'Hinweise 2–6 + Auflösung:\nLink im Profil',
     // Beschreibung unter dem Video
     teaser: [
       'Vier Verdächtige, sechs Hinweise, einer davon ist gelogen. Wen verdächtigst du?',
@@ -15,10 +21,15 @@ export const TEXTE = {
       'Nur einer sagt nicht die Wahrheit. Findest du heraus, wer es war?'
     ],
     schluss: 'Hinweise 2 bis 6 und die Auflösung: Link im Profil.',
+    // Beschreibung, wenn auch der Tresor im Video ist
+    einstieg: 'Zwei Rätsel aus dem Logic Kiosk, jeden Tag neu:',
+    tresorPost: (n, z) => `🔐 Der Tresor #${n}: Knacke den ${z}-stelligen Code. Drei Versuche anderer Leute siehst du im Video. Welcher Code öffnet den Tresor?`,
+    schlussBeide: 'Schreib deinen Verdacht und den Code in die Kommentare. Alle Hinweise und beide Rätsel gratis: Link im Profil (logickiosk.com).',
     // Wörter, die vor dem eigentlichen Ort stehen und nicht in den Hashtag gehören
     fuellwoerter: ['an', 'am', 'im', 'in', 'auf', 'bei', 'beim', 'vor', 'hinter', 'unter', 'über', 'neben', 'zwischen', 'der', 'die', 'das', 'dem', 'den', 'des', 'einer', 'einem', 'einen', 'eine', 'ein', 'zum', 'zur'],
     tags: {
       fest: ['#rätsel', '#krimi'],
+      tresor: ['#zahlenrätsel', '#logickiosk'],
       wechsel: ['#logikrätsel', '#knobeln', '#detektiv', '#krimirätsel', '#denksport', '#rätselspaß', '#gehirnjogging', '#whodunit', '#mystery', '#rätselzeit'],
       // Passend zum Fall: Suchmuster im Titel, Text oder Tatort
       ort: [
@@ -37,7 +48,12 @@ export const TEXTE = {
     hooks: ['Who did it?', 'Who is lying?', 'Who is behind it?', '4 suspects. 1 lie.', 'Can you solve this case?'],
     fall: 'Case', spur: 'Hot lead', band: 'CRIME SCENE · DO NOT CROSS ·', frage: 'Whoever was there did it.',
     hinweis: 'Clue 1 of 6', tatortZeile: 'Crime scene', warnung: 'But: exactly one of the six clues is a lie.',
-    cta: 'Who do you suspect?', cta2: 'Tell us in the comments.', link: 'Clues 2–6 + solution:\nlink in bio', gratis: 'A new case every day',
+    cta: 'Who do you suspect?', cta2: 'And what is the code? Tell us both in the comments.', link: 'Both puzzles for free:\nlink in bio',
+    kiosk: 'Logic Kiosk', kioskZeile: 'Two puzzles. New every day.', kioskUnten: 'Free at logickiosk.com', preis: '€0.00',
+    fallName: 'The 5\u2011Minute Case', tresorName: 'The Safe', ytTresor: 'the safe code – can you solve both?',
+    tresorTitel: (n) => `Crack the ${n}-digit code.`, tresorText: 'Each digit appears only once. These attempts were made:',
+    tresorMehr: (n) => `${n} more clues are waiting in the game.`, tresorFrage: 'What is the code?',
+    ctaOhne: 'Tell us in the comments.', linkOhne: 'Clues 2–6 + solution:\nlink in bio',
     teaser: [
       'Four suspects, six clues, and one of them is a lie. Who do you suspect?',
       'One of these four did it. But careful: one clue is lying. Who is your suspect?',
@@ -46,9 +62,13 @@ export const TEXTE = {
       'Only one of them is not telling the truth. Can you work out who did it?'
     ],
     schluss: 'Clues 2 to 6 and the solution: link in bio.',
+    einstieg: 'Two puzzles from the Logic Kiosk, new every day:',
+    tresorPost: (n, z) => `🔐 The Safe #${n}: Crack the ${z}-digit code. The video shows three attempts by other people. Which code opens the safe?`,
+    schlussBeide: 'Drop your suspect and the code in the comments. All clues and both puzzles for free: link in bio (logickiosk.com).',
     fuellwoerter: ['at', 'in', 'on', 'by', 'near', 'behind', 'under', 'inside', 'outside', 'next', 'to', 'the', 'a', 'an', 'of'],
     tags: {
       fest: ['#mystery', '#puzzle'],
+      tresor: ['#codebreaker', '#logickiosk'],
       wechsel: ['#logicpuzzle', '#detective', '#whodunit', '#brainteaser', '#riddle', '#puzzletime', '#crimepuzzle', '#braingames', '#mysterygame', '#thinkfast'],
       ort: [
         [/airport|luggage|security|customs|flight/i, '#airport'],
@@ -77,18 +97,28 @@ export function tatortTag(sprache, tatort) {
 export const grossAnfang = s => s[0].toUpperCase() + s.slice(1);
 
 // Hashtags: feste, Tatort, passende Oberbegriffe zum Ort, dazu wechselnde
-export function hashtags(sprache, f) {
+export function hashtags(sprache, f, mitTresor = false) {
   const T = TEXTE[sprache], inhalt = `${f.titel} ${f.text} ${f.tatort}`;
   const ort = T.tags.ort.filter(([muster]) => muster.test(inhalt)).map(([, tag]) => tag).slice(0, 2);
   const w = T.tags.wechsel, wechsel = [0, 1, 2].map(i => w[(f.nr * 3 + i) % w.length]);
-  return [...new Set([...T.tags.fest, tatortTag(sprache, f.tatort), ...ort, ...wechsel].filter(Boolean))].slice(0, 8);
+  const tresor = mitTresor ? T.tags.tresor : [];
+  return [...new Set([...T.tags.fest, ...tresor, tatortTag(sprache, f.tatort), ...ort, ...wechsel].filter(Boolean))].slice(0, mitTresor ? 10 : 8);
 }
 
 // Beschreibung für den Post
-export function postText(sprache, f) {
+// Mit Tresor (tr = { nr, ziffern }): Kiosk-Einstieg, Fall, Tresor, gemeinsamer Schluss
+export function postText(sprache, f, tr) {
   const T = TEXTE[sprache];
   const teaser = T.teaser[f.nr % T.teaser.length];
-  return `${f.titel} 🔍\n\n${f.text}\n📍 ${T.tatortZeile}: ${grossAnfang(f.tatort)}\n\n${teaser}\n\n${T.schluss}\n\n${hashtags(sprache, f).join(' ')}`;
+  if (!tr) return `${f.titel} 🔍\n\n${f.text}\n📍 ${T.tatortZeile}: ${grossAnfang(f.tatort)}\n\n${teaser}\n\n${T.schluss}\n\n${hashtags(sprache, f).join(' ')}`;
+  return `${T.einstieg}\n\n🔍 ${T.fallName.replace(/\u2011/g, '-')} #${f.nr}: ${f.titel}\n${f.text}\n📍 ${T.tatortZeile}: ${grossAnfang(f.tatort)}\n${teaser}\n\n${T.tresorPost(tr.nr, tr.ziffern)}\n\n${T.schlussBeide}\n\n${hashtags(sprache, f, true).join(' ')}`;
+}
+
+// YouTube-Titel (höchstens 100 Zeichen)
+export function ytTitel(sprache, f, tr) {
+  const T = TEXTE[sprache];
+  const t = tr ? `${f.titel} + ${T.ytTresor} #shorts` : `${f.titel} – ${T.hooks[0]} #shorts`;
+  return t.slice(0, 100);
 }
 
 // Erklärvideo: wie das Spiel funktioniert

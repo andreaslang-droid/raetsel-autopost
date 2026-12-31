@@ -1,0 +1,47 @@
+{
+ "tag": "2026-12-25",
+ "nr": 1,
+ "ziffern": 3,
+ "hinweise": [
+  {
+   "tipp": [
+    1,
+    7,
+    5
+   ],
+   "text": "Eine Ziffer stimmt und steht richtig."
+  },
+  {
+   "tipp": [
+    8,
+    7,
+    5
+   ],
+   "text": "Nichts stimmt."
+  },
+  {
+   "tipp": [
+    1,
+    7,
+    3
+   ],
+   "text": "Zwei Ziffern stimmen und stehen richtig."
+  },
+  {
+   "tipp": [
+    8,
+    0,
+    4
+   ],
+   "text": "Eine Ziffer stimmt, steht aber falsch."
+  },
+  {
+   "tipp": [
+    5,
+    1,
+    7
+   ],
+   "text": "Eine Ziffer stimmt, steht aber falsch."
+  }
+ ]
+}
