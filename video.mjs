@@ -45,6 +45,9 @@ async function holeTresor(sprache, tag) {
   }
 }
 
+// Das Phantombild zählt ab dem 1.1.2027 jeden Tag eins hoch (wie in logickiosk-phantom, src/spiel.ts).
+const phantomNr = (tag) => Math.max(1, Math.round((Date.parse(tag) - Date.parse('2027-01-01')) / 864e5) + 1); // Beispieldaten liegen vor dem Start
+
 const browser = await chromium.launch(browserOptionen());
 const faelle = {};
 for (const sprache of ['de', 'en']) {
@@ -54,7 +57,8 @@ for (const sprache of ['de', 'en']) {
     personen: f.personen, bild: szenenbild(f), tresor: tr,
     t: { hook: T.hooks[f.nr % T.hooks.length], fallnr: `${T.fall} #${f.nr}`, titel: f.titel, text: f.text, spur: T.spur, tatort: grossAnfang(f.tatort), ort: `${T.tatortZeile}: ${grossAnfang(f.tatort)}`,
       frage: T.frage, band: T.band, hinweisnr: T.hinweis, hinweis: f.hinweis, warnung: T.warnung,
-      kiosk: T.kiosk, kioskZeile: T.kioskZeile, kioskUnten: T.kioskUnten, preis: T.preis, fallName: T.fallName, tresorName: T.tresorName,
+      kiosk: T.kiosk, kioskZeile: T.kioskZeile, kioskUnten: T.kioskUnten, preis: T.preis, fallName: T.fallName.replace(/\u2011(?=Fall|Case)/, '-'), tresorName: T.tresorName,
+      phantomName: T.phantomName, phantomnr: `${T.phantomName} #${phantomNr(f.tag)}`,
       tresornr: tr ? `${T.tresorName} #${tr.nr}` : '', tresorTitel: tr ? T.tresorTitel(tr.ziffern) : '', tresorText: T.tresorText,
       tresorMehr: tr ? T.tresorMehr(tr.rest) : '', tresorFrage: T.tresorFrage,
       cta: T.cta, cta2: tr ? T.cta2 : T.ctaOhne, link: tr ? T.link : T.linkOhne, adresse: new URL(cfg.kiosk).host }

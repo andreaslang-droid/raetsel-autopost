@@ -5,10 +5,10 @@ export const TEXTE = {
     hooks: ['Wer war es?', 'Wer lügt hier?', 'Wer steckt dahinter?', '4 Verdächtige. 1 Lüge.', 'Löst du diesen Fall?'],
     fall: 'Fall', spur: 'Heiße Spur', band: 'TATORT · NICHT BETRETEN ·', frage: 'Wer dort war, hat es getan.',
     hinweis: 'Hinweis 1 von 6', tatortZeile: 'Tatort', warnung: 'Aber: Genau einer der sechs Hinweise ist gelogen.',
-    cta: 'Wen verdächtigst du?', cta2: 'Und wie lautet der Code? Schreib beides in die Kommentare.', link: 'Beide Rätsel gratis:\nLink im Profil',
+    cta: 'Wen verdächtigst du?', cta2: 'Und wie lautet der Code? Schreib beides in die Kommentare.', link: 'Alle drei Rätsel gratis:\nLink im Profil',
     // Kiosk-Einstieg und Tresor (nur wenn der Tresor geladen werden konnte; sonst gelten ctaOhne/linkOhne)
-    kiosk: 'Logic Kiosk', kioskZeile: 'Zwei Rätsel. Jeden Tag neu.', kioskUnten: 'Gratis auf logickiosk.com', preis: '0,00 €',
-    fallName: 'Der 5\u2011Minuten\u2011Fall', tresorName: 'Der Tresor', ytTresor: 'Tresor-Code – Löst du beide?',
+    kiosk: 'Logic Kiosk', kioskZeile: 'Drei Rätsel. Jeden Tag neu.', kioskUnten: 'Gratis auf logickiosk.com', preis: '0,00 €',
+    fallName: 'Der 5\u2011Minuten\u2011Fall', tresorName: 'Der Tresor', phantomName: 'Das Phantombild', ytTresor: 'Tresor-Code – Löst du beide?',
     tresorTitel: (n) => `Knacke den ${n}-stelligen Code.`, tresorText: 'Jede Ziffer kommt nur einmal vor. Diese Versuche gab es schon:',
     tresorMehr: (n) => `${n} weitere Hinweise warten im Spiel.`, tresorFrage: 'Wie lautet der Code?',
     ctaOhne: 'Schreib es in die Kommentare.', linkOhne: 'Hinweise 2–6 + Auflösung:\nLink im Profil',
@@ -22,9 +22,9 @@ export const TEXTE = {
     ],
     schluss: 'Hinweise 2 bis 6 und die Auflösung: Link im Profil.',
     // Beschreibung, wenn auch der Tresor im Video ist
-    einstieg: 'Zwei Rätsel aus dem Logic Kiosk, jeden Tag neu:',
+    einstieg: 'Drei Rätsel aus dem Logic Kiosk, jeden Tag neu. Zwei davon stecken in diesem Video:',
     tresorPost: (n, z) => `🔐 Der Tresor #${n}: Knacke den ${z}-stelligen Code. Drei Versuche anderer Leute siehst du im Video. Welcher Code öffnet den Tresor?`,
-    schlussBeide: 'Schreib deinen Verdacht und den Code in die Kommentare. Alle Hinweise und beide Rätsel gratis: Link im Profil (logickiosk.com).',
+    schlussBeide: 'Schreib deinen Verdacht und den Code in die Kommentare. Alle Hinweise, beide Rätsel und dazu das Phantombild, ein tägliches Malrätsel, gratis: Link im Profil (logickiosk.com).',
     // Wörter, die vor dem eigentlichen Ort stehen und nicht in den Hashtag gehören
     fuellwoerter: ['an', 'am', 'im', 'in', 'auf', 'bei', 'beim', 'vor', 'hinter', 'unter', 'über', 'neben', 'zwischen', 'der', 'die', 'das', 'dem', 'den', 'des', 'einer', 'einem', 'einen', 'eine', 'ein', 'zum', 'zur'],
     tags: {
@@ -48,9 +48,9 @@ export const TEXTE = {
     hooks: ['Who did it?', 'Who is lying?', 'Who is behind it?', '4 suspects. 1 lie.', 'Can you solve this case?'],
     fall: 'Case', spur: 'Hot lead', band: 'CRIME SCENE · DO NOT CROSS ·', frage: 'Whoever was there did it.',
     hinweis: 'Clue 1 of 6', tatortZeile: 'Crime scene', warnung: 'But: exactly one of the six clues is a lie.',
-    cta: 'Who do you suspect?', cta2: 'And what is the code? Tell us both in the comments.', link: 'Both puzzles for free:\nlink in bio',
-    kiosk: 'Logic Kiosk', kioskZeile: 'Two puzzles. New every day.', kioskUnten: 'Free at logickiosk.com', preis: '€0.00',
-    fallName: 'The 5\u2011Minute Case', tresorName: 'The Safe', ytTresor: 'the safe code – can you solve both?',
+    cta: 'Who do you suspect?', cta2: 'And what is the code? Tell us both in the comments.', link: 'All three puzzles free:\nlink in bio',
+    kiosk: 'Logic Kiosk', kioskZeile: 'Three puzzles. New every day.', kioskUnten: 'Free at logickiosk.com', preis: '€0.00',
+    fallName: 'The 5\u2011Minute Case', tresorName: 'The Safe', phantomName: 'The Sketch', ytTresor: 'the safe code – can you solve both?',
     tresorTitel: (n) => `Crack the ${n}-digit code.`, tresorText: 'Each digit appears only once. These attempts were made:',
     tresorMehr: (n) => `${n} more clues are waiting in the game.`, tresorFrage: 'What is the code?',
     ctaOhne: 'Tell us in the comments.', linkOhne: 'Clues 2–6 + solution:\nlink in bio',
@@ -62,9 +62,9 @@ export const TEXTE = {
       'Only one of them is not telling the truth. Can you work out who did it?'
     ],
     schluss: 'Clues 2 to 6 and the solution: link in bio.',
-    einstieg: 'Two puzzles from the Logic Kiosk, new every day:',
+    einstieg: 'Three puzzles from the Logic Kiosk, new every day. Two of them are in this video:',
     tresorPost: (n, z) => `🔐 The Safe #${n}: Crack the ${z}-digit code. The video shows three attempts by other people. Which code opens the safe?`,
-    schlussBeide: 'Drop your suspect and the code in the comments. All clues and both puzzles for free: link in bio (logickiosk.com).',
+    schlussBeide: 'Drop your suspect and the code in the comments. All clues, both puzzles and The Sketch, a daily picture logic puzzle, for free: link in bio (logickiosk.com).',
     fuellwoerter: ['at', 'in', 'on', 'by', 'near', 'behind', 'under', 'inside', 'outside', 'next', 'to', 'the', 'a', 'an', 'of'],
     tags: {
       fest: ['#mystery', '#puzzle'],
