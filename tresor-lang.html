@@ -1,0 +1,196 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/*FONTS*/
+/* Langes Erklärvideo zum Tresor. Zwei Formate: quer (1920×1080, Inhalt links, Bild rechts) und hoch (1080×1920,
+   Inhalt oben, Bild darunter). Unten immer der Untertitel. Farben wie im Spiel: Nacht, Stahl, Kiosk-Gelb. */
+*{box-sizing:border-box;margin:0}
+:root{--nacht:#1c1420;--stahl:#2c2233;--gelb:#ffcf1f;--papier:#f6eff7;--leise:#b9acbf;--gruen:#3ecf8e;--bernstein:#ffb020;--rot:#ff5a6e}
+body{overflow:hidden;background:var(--nacht);color:var(--papier);font-family:"Libre Franklin",sans-serif;font-weight:700}
+body.quer{width:1920px;height:1080px}body.hoch{width:1080px;height:1920px}
+#licht{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 0,#ffcf1f2e,#ffcf1f08 55%,transparent 75%)}
+.szene{position:absolute;inset:0;visibility:hidden}
+h1,h2{font-family:Anton,sans-serif;font-weight:400;line-height:1.08;white-space:pre-line}
+h1{font-size:150px;color:var(--gelb)}h2{font-size:92px}
+.marke{display:inline-block;background:var(--gelb);color:var(--nacht);font-size:30px;padding:10px 20px;margin-bottom:22px}
+p{font-size:40px;line-height:1.36;margin-top:22px;font-weight:600;color:var(--leise)}
+.kopf{position:absolute}.panel{position:absolute;display:flex;align-items:center;justify-content:center}
+.quer .kopf{left:110px;width:1040px;top:70px}.quer .breit .kopf{width:1700px}
+.quer .panel{left:1200px;right:80px;top:70px;bottom:190px}
+.hoch .kopf{left:80px;right:80px;top:120px}.hoch .panel{left:60px;right:60px;bottom:340px}
+.hoch h1{font-size:140px}.hoch h2{font-size:84px}.hoch p{font-size:46px}.hoch .marke{font-size:36px}
+.inhalt{transform-origin:center}
+.ut{z-index:5;position:absolute;left:0;right:0;bottom:0;background:#120c15;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
+.quer .ut{height:150px;font-size:38px;line-height:1.3;padding:0 150px}
+.hoch .ut{height:300px;font-size:50px;line-height:1.3;padding:0 70px}
+
+/* Aufzählung */
+.zeilen{margin-top:30px;display:grid;gap:16px}
+.zeile{display:flex;gap:24px;align-items:center;font-size:44px;background:var(--stahl);border-left:14px solid var(--gelb);padding:16px 26px}
+.zeile i{font-style:normal;font-family:Anton,sans-serif;font-weight:400;color:var(--gelb);font-size:1.05em;min-width:1.6em}
+.hoch .zeile{font-size:46px}
+
+/* Hinweiszeilen wie im Spiel */
+.hinweise{margin-top:26px;display:grid;gap:14px}
+.hw{display:flex;align-items:center;gap:26px;background:var(--stahl);border-radius:16px;padding:14px 22px;border:5px solid transparent}
+.hw .nr{font-family:Anton,sans-serif;font-weight:400;color:var(--leise);font-size:36px;width:1.1em;flex:none}
+.kacheln{display:flex;gap:10px;flex:none}
+.kacheln b{width:76px;height:90px;border-radius:10px;background:var(--papier);color:var(--nacht);display:grid;place-items:center;font:400 60px/1 Anton,sans-serif;position:relative}
+.hw span{font-size:34px;line-height:1.25;font-weight:600}
+.hw.fokus{border-color:var(--gelb);box-shadow:0 0 0 6px #ffcf1f33}.hw.matt{opacity:.32}
+.papier{background:#fff7d6;color:#2b2232;padding:26px 28px 30px;border-radius:6px;box-shadow:0 20px 40px -10px #000;transform:rotate(-1.2deg);
+  background-image:repeating-linear-gradient(#fff7d6 0 62px,#d8cba0 62px 64px)}
+.papier .kopfzeile{font-size:28px;color:#8a6d3b;margin-bottom:14px}
+.papier .hw{background:transparent;padding:6px 0;border:0}
+.papier .hw .nr{color:#8a6d3b}.papier .kacheln b{background:#2b2232;color:#fff7d6}
+
+/* Notizblock */
+.block{background:var(--stahl);border-radius:18px;padding:26px 30px}
+.block .titel{font:400 44px Anton,sans-serif;color:var(--gelb);margin-bottom:14px}
+.block table{border-collapse:separate;border-spacing:8px}
+.block th{font-size:26px;color:var(--leise);text-align:right;padding-right:8px;white-space:nowrap;font-weight:600}
+.block td{width:62px;height:72px;border-radius:10px;background:#3b3045;color:var(--papier);text-align:center;font:400 40px Anton,sans-serif;position:relative;transition:none}
+.block tr.trenner td{border-top:0}
+.block td.nein{background:#4a1f2b;color:#ff9aa8}
+.block td.nein::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:5px;background:var(--rot);transform:rotate(-35deg);border-radius:3px}
+.block td.ja{background:var(--gruen);color:var(--nacht)}
+
+/* Codes und Vorführung */
+.codes{display:grid;gap:34px;justify-items:start}
+.code{display:flex;gap:16px;position:relative;padding:10px}
+.code b{width:130px;height:156px;border-radius:14px;background:var(--gelb);color:var(--nacht);display:grid;place-items:center;font:400 104px/1 Anton,sans-serif;position:relative}
+.code.weg{opacity:.35}.code.weg::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:10px;background:var(--rot);border-radius:5px;transform:rotate(-6deg)}
+.code b.richtig{box-shadow:0 0 0 8px var(--gruen)}
+.demo{display:grid;gap:26px}
+.demo .reihe{display:flex;align-items:center;gap:24px}
+.demo .reihe>span{font-size:30px;color:var(--leise);width:210px;flex:none;text-align:right}
+.demo .kacheln b{width:118px;height:140px;font-size:96px}
+.demo .geheim b{background:var(--gelb)}
+.demo .kacheln b.richtig{box-shadow:0 0 0 8px var(--gruen)}
+.demo .kacheln b.falsch{box-shadow:0 0 0 8px var(--bernstein)}
+.demo .kacheln b.fehlt{opacity:.35}
+.legende{display:grid;gap:12px;margin-left:234px}
+.legende div{display:flex;align-items:center;gap:18px;font-size:32px}
+.legende i{font:400 40px/1 Anton,sans-serif;font-style:normal;width:56px;height:64px;border-radius:10px;display:grid;place-items:center;color:var(--nacht);flex:none}
+.legende .richtig i{background:var(--gruen)}.legende .falsch i{background:var(--bernstein)}.legende .fehlt i{background:#4a4052;color:var(--papier)}
+.demo .satz{margin-top:10px;font-size:34px;background:var(--stahl);padding:18px 24px;border-radius:14px;max-width:760px;line-height:1.3}
+
+/* Hotelsafe */
+.safe{width:620px;height:720px;position:relative}
+.safe svg{width:100%;height:100%;display:block;overflow:visible}
+.link{display:inline-block;background:var(--gelb);color:var(--nacht);font-size:64px;padding:24px 36px;margin-top:36px;font-family:Anton,sans-serif;font-weight:400}
+.klein{font-size:32px}
+
+/* Vorschaubild */
+#vorschau{position:absolute;inset:0;display:none;background:var(--nacht)}
+#vorschau h1{position:absolute;left:100px;top:170px;font-size:190px;line-height:.95;color:#fff}
+#vorschau h1 em{font-style:normal;color:var(--gelb)}
+#vorschau .marke{position:absolute;left:100px;top:60px;font-size:40px}
+#vorschau .safe{position:absolute;right:120px;top:150px;transform:scale(1.15) rotate(3deg)}
+#vorschau .unter{position:absolute;left:100px;bottom:110px;font:400 64px Anton,sans-serif;color:var(--gelb)}
+</style></head><body><div id="licht"></div><div id="buehne"></div>
+<div id="vorschau"><div class="marke">Der Tresor</div><h1>Code<br><em>vergessen?</em></h1><div class="unter">Knack ihn mit Logik.</div></div>
+<script>
+const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const neu=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const weich=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+let SZ=[], FORMAT;
+
+// Der Hotelsafe als Bild: Gehäuse, Tür mit Anzeige und Tastenfeld; die Tür kann aufschwingen (Pass und Ticket innen)
+const SAFE=`<svg viewBox="0 0 620 720"><defs><linearGradient id="gh" x1="0" x2="1"><stop offset="0" stop-color="#4b4452"/><stop offset="1" stop-color="#2e2834"/></linearGradient>
+<linearGradient id="tuer" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5a5262"/><stop offset="1" stop-color="#38313f"/></linearGradient></defs>
+<rect x="10" y="10" width="600" height="700" rx="34" fill="url(#gh)" stroke="#15101a" stroke-width="8"/>
+<rect x="50" y="50" width="520" height="620" rx="18" fill="#140f18"/>
+<g class="innen"><rect x="110" y="430" width="180" height="230" rx="12" fill="#8c1c2c"/><text x="200" y="560" fill="#ffcf1f" font-family="Anton" font-size="46" text-anchor="middle">PASS</text>
+<rect x="310" y="500" width="220" height="160" rx="10" fill="#f6eff7" transform="rotate(-6 420 580)"/><text x="420" y="595" fill="#1c1420" font-family="Anton" font-size="38" text-anchor="middle" transform="rotate(-6 420 580)">TICKET</text></g>
+<g class="tuer"><rect x="50" y="50" width="520" height="620" rx="18" fill="url(#tuer)" stroke="#15101a" stroke-width="6"/>
+<rect x="110" y="100" width="400" height="120" rx="14" fill="#0b1a12" stroke="#15101a" stroke-width="6"/>
+<text class="anzeige" x="310" y="183" fill="#5dff9d" font-family="Anton" font-size="70" text-anchor="middle" letter-spacing="4">- - -</text>
+<g fill="#2a2430" stroke="#15101a" stroke-width="4">${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${150+c*110}" y="${260+r*95}" width="90" height="75" rx="12"/>`).join('')).join('')}</g>
+<g fill="#d9cfe0" font-family="Anton" font-size="40" text-anchor="middle">${['1','2','3','4','5','6','7','8','9','*','0','#'].map((z,i)=>`<text x="${195+(i%3)*110}" y="${312+Math.floor(i/3)*95}">${z}</text>`).join('')}</g>
+<rect x="520" y="300" width="26" height="140" rx="13" fill="#ffcf1f"/></g></svg>`;
+
+window.aufbauen=({format,szenen,ende,t,safe})=>{
+  FORMAT=format;document.body.className=format;const H=safe.hinweise;
+  const kacheln=z=>{const k=neu('div','kacheln');z.forEach(x=>k.append(neu('b',null,x)));return k};
+  SZ=szenen.map(sz=>{
+    const sec=neu('section','szene'), k=neu('div','kopf'), pn=neu('div','panel'), inh=neu('div','inhalt'), ut=neu('div','ut');
+    pn.append(inh);sec.append(k,pn,ut);q('#buehne').append(sec);
+    const satzZeit=i=>i<0?-1:sz.saetze[Math.min(i,sz.saetze.length-1)].start;
+    const ab=(e,i)=>{e.dataset.ab=satzZeit(i)};
+    if(sz.marke)k.append(neu('div','marke',sz.marke));
+    const upd=[];let safeEl=null;
+    const neuerSafe=()=>{const s=neu('div','safe');s.innerHTML=SAFE;inh.append(s);return s};
+    if(sz.art=='titel'){k.append(neu('h1',null,sz.titel));if(sz.text)k.append(neu('p',null,sz.text));safeEl=neuerSafe()}
+    if(sz.art=='story'){k.append(neu('h1',null,sz.titel));safeEl=neuerSafe();
+      upd.push(u=>{const a=sz.anzeige.filter(([s])=>u>=satzZeit(s)).at(-1);q('.anzeige',safeEl).textContent=a?a[1]:'';
+        const blink=a&&(a[1]=='FALSCH'||a[1].startsWith('NOCH'))&&Math.floor(u*2.5)%2;q('.anzeige',safeEl).setAttribute('fill',a&&a[1]=='FALSCH'?'#ff6b7d':'#5dff9d');q('.anzeige',safeEl).style.opacity=blink?.35:1})}
+    if(sz.art=='punkte'){sec.classList.add('breit');k.append(neu('h2',null,sz.titel));
+      const z=neu('div','zeilen');for(const [text,i,icon] of sz.zeilen){const e=neu('div','zeile');e.append(neu('i',null,icon),neu('span',null,text));ab(e,i);z.append(e)}k.append(z);
+      if(format=='hoch')safeEl=neuerSafe()} // hochkant ist unter der Liste Platz für den Safe
+    if(sz.art=='demo'){k.append(neu('h2',null,sz.titel));const d=neu('div','demo');
+      const g=neu('div','reihe geheim');g.append(neu('span',null,t.geheim),kacheln(sz.code));ab(g,sz.codeAb);
+      const v=neu('div','reihe versuch');const vk=kacheln(sz.tipp);v.append(neu('span',null,t.versuch),vk);ab(v,sz.codeAb);
+      const satz=neu('div','satz',sz.zeilenText);ab(satz,sz.textAb);
+      const label={richtig:'steht richtig',falsch:'steht aber falsch',fehlt:'kommt nicht vor'}, leg=neu('div','legende');
+      for(const [i,art,s] of sz.marken){const e=neu('div',art);e.append(neu('i',null,sz.tipp[i]),neu('span',null,label[art]));ab(e,s);leg.append(e)}
+      d.append(g,v,leg,satz);inh.append(d);
+      upd.push(u=>sz.marken.forEach(([i,art,s])=>{vk.children[i].className=u>=satzZeit(s)?art:''}))}
+    if(sz.art=='hinweise'){k.append(neu('h2',null,sz.titel));
+      const liste=neu('div',sz.papier?'hinweise papier':'hinweise');if(sz.papier)liste.append(neu('div','kopfzeile',t.notiz));
+      const rows=H.map((h,i)=>{const r=neu('div','hw');r.append(neu('div','nr',i+1),kacheln(h.tipp),neu('span',null,h.text));liste.append(r);if(sz.aufdecken)r.dataset.ab=(sz.papier?satzZeit(1):1.2)+i*0.55;return r});
+      // Papier-Notizen: in der Geschichte rechts neben dem Titel (quer) bzw. darunter (hoch)
+      if(sz.papier)inh.append(liste);else k.append(liste);
+      upd.push(u=>{const an=(sz.fokus??[]).filter(([,s])=>u>=satzZeit(s)).map(([i])=>i);rows.forEach((r,i)=>{r.classList.toggle('fokus',an.includes(i));r.classList.toggle('matt',an.length>0&&!an.includes(i))})});
+      if(sz.mitBlock){const b=neu('div','block');b.append(neu('div','titel',t.block));const tb=neu('table');
+        const zeile=(label,key)=>{const tr=neu('tr');tr.append(neu('th',null,label));for(let z=0;z<10;z++){const td=neu('td',null,z);td.dataset.key=key+'-'+z;tr.append(td)}tb.append(tr)};
+        zeile(t.imCode,'c');[0,1,2].forEach(s=>zeile(t.stellen[s],s));b.append(tb);inh.append(b);
+        upd.push(u=>{qa('td',tb).forEach(td=>td.className='');for(const [s,z,d,w] of sz.block)if(u>=satzZeit(s)+(s<0?0:.5))q(`[data-key="${z}-${d}"]`,tb).className=w})}
+      else if(sz.mitCodes||sz.probe!=null){const c=neu('div','codes');
+        const liste2=sz.probe!=null?[[safe.code,-1,-1]]:sz.codes;
+        const els=liste2.map(([code,an,weg])=>{const e=neu('div','code');code.forEach(x=>e.append(neu('b',null,x)));ab(e,an);c.append(e);return {e,weg}});
+        inh.append(c);
+        upd.push(u=>{els.forEach(({e,weg})=>e.classList.toggle('weg',weg>=0&&u>=satzZeit(weg)+.4));
+          if(sz.probe!=null)els[0].e.children[2].classList.toggle('richtig',u>=satzZeit(sz.probe)+1.2)})}
+      else if(!sz.papier)safeEl=neuerSafe()}
+    if(sz.art=='block'){k.append(neu('h2',null,sz.titel));const b=neu('div','block');b.append(neu('div','titel',t.block));const tb=neu('table');
+      const zeile=(label,key)=>{const tr=neu('tr');tr.append(neu('th',null,label));for(let z=0;z<10;z++){const td=neu('td',null,z);td.dataset.key=key+'-'+z;tr.append(td)}tb.append(tr)};
+      zeile(t.imCode,'c');[0,1,2].forEach(s=>zeile(t.stellen[s],s));b.append(tb);inh.append(b);
+      // Die Zeilen nacheinander hervorheben: erst „im Code“, dann die Stellen
+      upd.push(u=>{qa('td',tb).forEach(td=>td.className='');for(const [s,z,d,w] of sz.block)if(u>=satzZeit(s)+1.5)q(`[data-key="${z}-${d}"]`,tb).className=w;
+        qa('tr',tb).forEach((tr,i)=>tr.style.opacity=u<satzZeit(1)?1:(u<satzZeit(2)?(i==0?1:.35):(i==0?.35:1)))})}
+    if(sz.art=='loesung'){sec.classList.add('loesung');k.append(neu('h1',null,sz.titel));safeEl=neuerSafe();
+      upd.push(u=>{const w=weich((u-1.2)/.8);const tuer=q('.tuer',safeEl);tuer.style.transformOrigin='50px 360px';tuer.style.transform=`perspective(1200px) rotateY(${-100*w}deg)`;
+        q('.anzeige',safeEl).textContent=u<1.2?'5 8 2':'OFFEN'})}
+    if(sz.art=='ende'){k.append(neu('h1',null,sz.titel),neu('p',null,t.ende1));const l=neu('div','link',t.adresse);ab(l,sz.linkAb??0);k.append(l);const p=neu('p','klein',t.ende2);ab(p,sz.linkAb??0);k.append(p);safeEl=neuerSafe();
+      upd.push(u=>{q('.anzeige',safeEl).textContent=['- - -','? ? ?'][Math.floor(u/1.5)%2]})}
+    if(safeEl&&sz.art!='story'&&sz.art!='loesung'&&sz.art!='ende')q('.anzeige',safeEl).textContent='? ? ?';
+    if(!inh.children.length)pn.remove();
+
+    // Einpassen: Kopf verkleinern, bis er über dem Untertitel bzw. (hoch) in der oberen Hälfte endet; Bild in die freie Fläche skalieren
+    sec.style.visibility='visible';
+    const W=document.body.clientWidth,Hh=document.body.clientHeight,utH=ut.getBoundingClientRect().height;
+    const kopfGrenze=format=='quer'?Hh-utH-40:(pn.isConnected?Hh*0.56:Hh-utH-40);
+    let z=1;while((k.getBoundingClientRect().bottom>kopfGrenze||k.scrollWidth>k.clientWidth)&&z>.45){z-=.03;for(const e of qa('h1,h2,p,.marke,.zeile,.hw,.link',k)){e.dataset.g??=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=e.dataset.g*z+'px'}
+      for(const e of qa('.kacheln b',k)){e.dataset.w??=e.offsetWidth;e.dataset.h??=e.offsetHeight;e.dataset.f??=parseFloat(getComputedStyle(e).fontSize);e.style.width=e.dataset.w*z+'px';e.style.height=e.dataset.h*z+'px';e.style.fontSize=e.dataset.f*z+'px'}}
+    if(pn.isConnected){
+      if(format=='hoch')pn.style.top=(k.getBoundingClientRect().bottom+40)+'px';
+      const pr=pn.getBoundingClientRect(),ir={w:inh.scrollWidth,h:inh.scrollHeight};
+      inh.style.transform=`scale(${Math.min(1.25,pr.width/ir.w,pr.height/ir.h)})`}
+    sec.style.visibility='hidden';
+    return {sec,k,inh,ut,sz,upd};
+  });
+  return ende};
+
+window.zeige=t=>{q('#vorschau').style.display='none';const i=SZ.findLastIndex(s=>t>=s.sz.start),{sec,k,inh,ut,sz,upd}=SZ[i],u=t-sz.start;
+  SZ.forEach((s,j)=>s.sec.style.visibility=j==i?'visible':'hidden');
+  [...k.children].forEach((e,j)=>{if(e.dataset.ab!=null)return;const w=weich((u-j*.15)/.4);e.style.opacity=w;e.style.translate=`0 ${(1-w)*36}px`});
+  const wp=weich((u-.3)/.5);inh.parentElement.style.opacity=wp;
+  for(const e of qa('[data-ab]',sec)){const a=+e.dataset.ab,w=a<0?1:weich((u-a)/.3);e.style.opacity=w;
+    e.style.translate=e.classList.contains('zeile')||e.classList.contains('hw')?`${(1-w)*-40}px 0`:'0 0';
+    if(!e.classList.contains('zeile')&&!e.classList.contains('hw'))e.style.scale=1.15-.15*w}
+  for(const f of upd)f(u);
+  const s=sz.saetze.findLast(s=>u>=s.start-0.05);ut.textContent=s?s.text:'';
+};
+
+window.vorschau=()=>{qa('.szene').forEach(s=>s.style.visibility='hidden');const v=q('#vorschau');v.style.display='block';
+  if(!q('.safe',v)){const s=neu('div','safe');s.innerHTML=SAFE;q('.anzeige',s).textContent='? ? ?';v.append(s)}};
+</script></body></html>

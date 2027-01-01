@@ -22,6 +22,10 @@
   - `node lang.mjs` erzeugt `fertig/lang-<version>-de.mp4`, ein Vorschaubild (`.png`) und Titel, Beschreibung und Kapitel für YouTube (`.txt`)
   - Schneller prüfen: `node lang.mjs --nur-stimme` (nur Sprachspur) oder `node lang.mjs --bild 3,95,300` (Standbilder in `ausgabe/lang/`)
   - Gesprochene Sätze liegen in `stimme-cache/` (nicht im Repo); nur geänderte Sätze kosten erneut
+- `tresor-lang.mjs` und `tresor-lang.html` erzeugen das lange Erklärvideo zum Tresor in zwei Fassungen: quer für YouTube, hochkant für TikTok (beide **manuell** hochladen). Skript, Hotelsafe-Beispiel und Beschreibungen in `texte-tresor.mjs`
+  - `node tresor-lang.mjs` erzeugt `fertig/tresor-lang-<version>-de.mp4`, `…-hoch.mp4`, Vorschaubild (`.png`) und Texte für YouTube (mit Kapiteln) und TikTok (`.txt`)
+  - Schneller prüfen: `--nur-stimme`, `--bild 20,150` (Standbilder beider Formate in `ausgabe/tresor-lang/`), `--nur-quer` / `--nur-hoch`
+- `stimme.mjs`: Sprecherin für beide langen Videos (Google TTS, Schlüssel und `stimme-cache/` wie oben)
 - `werkzeug.mjs` enthält Schriften, Ton und das Zusammensetzen der Videos
 - `gepostet.json` merkt sich, was schon eingeplant ist (nicht löschen)
 - Täglicher Lauf: startet um 02:17, 03:17 und 03:47 UTC und zusätzlich vom Cloudflare-Worker des Spiels angestoßen (03:17 UTC, Secret `AUTOPOST_TOKEN` dort). `erledigt.mjs` sorgt dafür, dass nur der erste Lauf etwas tut
